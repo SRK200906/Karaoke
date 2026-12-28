@@ -141,6 +141,10 @@
 
         <!-- Right: Actions -->
         <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="openModal('apiModal')" title="ตั้งค่า YouTube API Key" class="flex items-center gap-1 bg-white/5 hover:bg-white/15 border border-white/10 text-amber-300 px-2.5 py-1.5 rounded-full text-xs transition">
+                <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+                <span class="hidden lg:inline">ตั้งค่า API</span>
+            </button>
             <button onclick="cycleTheme()" title="เปลี่ยนธีมสี" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-gray-200 transition">
                 <i data-lucide="palette" class="w-3.5 h-3.5"></i>
             </button>
@@ -191,15 +195,9 @@
                 <div id="videoErrorOverlay" class="hidden absolute inset-0 bg-[#12101a]/95 backdrop-blur-sm flex-col items-center justify-center p-4 text-center z-20">
                     <div class="text-4xl mb-2">⚠️</div>
                     <h3 class="text-base sm:text-lg font-bold text-white mb-1">วิดีโอนี้ไม่สามารถเล่นในกรอบเว็บได้</h3>
-                    <p class="text-xs text-gray-400 mb-4 max-w-xs">เจ้าของเพลงตั้งค่าปิดการเล่นบนเว็บอื่น (Embed) สามารถกดเปิดใน YouTube หรือข้ามไปเพลงถัดไปได้ครับ</p>
+                    <p class="text-xs text-gray-400 mb-4 max-w-xs">เจ้าของเพลงตั้งค่าปิดการเล่นบนเว็บอื่น (Embed) กรุณาเลือกเวอร์ชันอื่นของเพลงนี้ หรือข้ามไปเพลงถัดไปครับ</p>
                     <div class="flex flex-wrap items-center justify-center gap-2">
-                        <a id="openYoutubeLink" href="#" target="_blank" class="bg-red-600 hover:bg-red-500 text-white text-xs font-medium px-4 py-2 rounded-full transition flex items-center gap-1.5">
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> เปิดใน YouTube
-                        </a>
-                        <button onclick="openPopupPlayer()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium px-4 py-2 rounded-full transition flex items-center gap-1.5">
-                            <i data-lucide="picture-in-picture-2" class="w-3.5 h-3.5"></i> เปิดหน้าต่างแยก
-                        </button>
-                        <button onclick="skipNext()" class="btn-gradient-orange text-white text-xs font-medium px-4 py-2 rounded-full transition">ข้ามไปเพลงถัดไป</button>
+                        <button onclick="skipNext()" class="btn-gradient-orange text-white text-xs font-medium px-5 py-2 rounded-full transition">ข้ามไปเพลงถัดไป</button>
                     </div>
                 </div>
 
@@ -209,11 +207,11 @@
                         <span>✨</span> Happy New Year 2570
                     </div>
                     <div class="text-4xl sm:text-6xl mb-2 sm:mb-4 animate-bounce">🎤</div>
-                    <h2 class="text-lg sm:text-2xl lg:text-3xl font-bold text-white mb-1.5">วางลิงก์ YouTube เพื่อเริ่มร้อง!</h2>
-                    <p class="text-gray-400 text-xs sm:text-sm max-w-md mb-4 sm:mb-6">พิมพ์ชื่อเพลงเพื่อไปค้นหาบน YouTube จริงๆ แล้วก๊อปลิงก์มาวางที่ช่องค้นหาด้านล่างได้เลยครับ</p>
-                    <button onclick="openYouTubeSearch('เพลงคาราโอเกะฮิต')" class="btn-gradient-orange text-white font-semibold px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm shadow-lg hover:scale-105 transition flex items-center gap-2">
-                        <i data-lucide="youtube" class="w-4 h-4"></i>
-                        <span>ค้นหาเพลงบน YouTube เลย</span>
+                    <h2 class="text-lg sm:text-2xl lg:text-3xl font-bold text-white mb-1.5">ค้นหาเพลงเพื่อเริ่มร้องเลย!</h2>
+                    <p class="text-gray-400 text-xs sm:text-sm max-w-md mb-4 sm:mb-6">พิมพ์ชื่อเพลง ศิลปิน หรือวางลิงก์ที่ช่องค้นหา ระบบจะเล่นเพลงครบจบในหน้านี้โดยไม่เด้งออกนอกเว็บครับ</p>
+                    <button onclick="filterSongs('เพลงฮิต'); switchTab('search');" class="btn-gradient-orange text-white font-semibold px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm shadow-lg hover:scale-105 transition flex items-center gap-2">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                        <span>ค้นหาเพลงฮิตเลย</span>
                     </button>
                 </div>
 
@@ -313,13 +311,13 @@
 
                     <!-- Genre Pills -->
                     <div>
-                        <p class="text-xs text-gray-400 mb-2">ทางลัดค้นหาบน YouTube จริง</p>
+                        <p class="text-xs text-gray-400 mb-2">ทางลัดค้นหาเพลงในเว็บ</p>
                         <div class="flex flex-wrap gap-1.5">
-                            <button onclick="openYouTubeSearch('คาราโอเกะ เพลงฮิต')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-orange-500/20 hover:text-orange-300 border border-white/10 text-xs transition">🔥 เพลงฮิต</button>
-                            <button onclick="openYouTubeSearch('คาราโอเกะ สตริงยุค 90')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-orange-500/20 hover:text-orange-300 border border-white/10 text-xs transition">สตริงยุค 90</button>
-                            <button onclick="openYouTubeSearch('คาราโอเกะ ลูกทุ่ง')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-orange-500/20 hover:text-orange-300 border border-white/10 text-xs transition">ลูกทุ่ง</button>
-                            <button onclick="openYouTubeSearch('คาราโอเกะ เพื่อชีวิต')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-orange-500/20 hover:text-orange-300 border border-white/10 text-xs transition">เพื่อชีวิต</button>
-                            <button onclick="openYouTubeSearch('คาราโอเกะ ปีใหม่ ปาร์ตี้')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-orange-500/20 hover:text-orange-300 border border-white/10 text-xs transition">ปีใหม่ & ปาร์ตี้</button>
+                            <button onclick="filterSongs('คาราโอเกะ เพลงฮิต')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-orange-500/20 hover:text-orange-300 border border-white/10 text-xs transition">🔥 เพลงฮิต</button>
+                            <button onclick="filterSongs('คาราโอเกะ สตริงยุค 90')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-orange-500/20 hover:text-orange-300 border border-white/10 text-xs transition">สตริงยุค 90</button>
+                            <button onclick="filterSongs('คาราโอเกะ ลูกทุ่ง')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-orange-500/20 hover:text-orange-300 border border-white/10 text-xs transition">ลูกทุ่ง</button>
+                            <button onclick="filterSongs('คาราโอเกะ เพื่อชีวิต')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-orange-500/20 hover:text-orange-300 border border-white/10 text-xs transition">เพื่อชีวิต</button>
+                            <button onclick="filterSongs('คาราโอเกะ ปีใหม่ ปาร์ตี้')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-orange-500/20 hover:text-orange-300 border border-white/10 text-xs transition">ปีใหม่ & ปาร์ตี้</button>
                         </div>
                     </div>
 
@@ -381,52 +379,84 @@
                             <h3 class="text-sm font-semibold text-purple-300">ส่งสติกเกอร์</h3>
                             <span class="text-[11px] text-gray-400">กดรัวๆ ได้ ลอยขึ้นจอทันที</span>
                         </div>
-                        <div class="grid grid-cols-4 gap-2">
-                            <button onclick="sendSticker('❤️')" class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
-                                <span class="text-2xl">❤️</span><span class="text-[10px] text-gray-300">หัวใจ</span>
+                        <div class="grid grid-cols-6 gap-1.5">
+                            <button onclick="sendSticker('❤️')" class="flex flex-col items-center gap-0.5 p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
+                                <span class="text-xl">❤️</span><span class="text-[9px] text-gray-300">หัวใจ</span>
                             </button>
-                            <button onclick="sendSticker('👍')" class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
-                                <span class="text-2xl">👍</span><span class="text-[10px] text-gray-300">ไลก์</span>
+                            <button onclick="sendSticker('👍')" class="flex flex-col items-center gap-0.5 p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
+                                <span class="text-xl">👍</span><span class="text-[9px] text-gray-300">ไลก์</span>
                             </button>
-                            <button onclick="sendSticker('👏')" class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
-                                <span class="text-2xl">👏</span><span class="text-[10px] text-gray-300">ปรบมือ</span>
+                            <button onclick="sendSticker('😲')" class="flex flex-col items-center gap-0.5 p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
+                                <span class="text-xl">😲</span><span class="text-[9px] text-gray-300">ว้าว</span>
                             </button>
-                            <button onclick="sendSticker('🥂')" class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
-                                <span class="text-2xl">🥂</span><span class="text-[10px] text-gray-300">ชนแก้ว</span>
+                            <button onclick="sendSticker('🌹')" class="flex flex-col items-center gap-0.5 p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
+                                <span class="text-xl">🌹</span><span class="text-[9px] text-gray-300">ดอกไม้</span>
                             </button>
-                            <button onclick="sendSticker('🌹')" class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
-                                <span class="text-2xl">🌹</span><span class="text-[10px] text-gray-300">ดอกไม้</span>
+                            <button onclick="sendSticker('🥂')" class="flex flex-col items-center gap-0.5 p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
+                                <span class="text-xl">🥂</span><span class="text-[9px] text-gray-300">ชนแก้ว</span>
                             </button>
-                            <button onclick="sendSticker('🔥')" class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
-                                <span class="text-2xl">🔥</span><span class="text-[10px] text-gray-300">ไฟลุก</span>
+                            <button onclick="sendSticker('👏')" class="flex flex-col items-center gap-0.5 p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
+                                <span class="text-xl">👏</span><span class="text-[9px] text-gray-300">ปรบมือ</span>
                             </button>
-                            <button onclick="sendSticker('🎆')" class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
-                                <span class="text-2xl">🎆</span><span class="text-[10px] text-gray-300">จุดพลุ</span>
+                            <button onclick="sendSticker('😂')" class="flex flex-col items-center gap-0.5 p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
+                                <span class="text-xl">😂</span><span class="text-[9px] text-gray-300">ฮา</span>
                             </button>
-                            <button onclick="sendSticker('🥳')" class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
-                                <span class="text-2xl">🥳</span><span class="text-[10px] text-gray-300">ปีใหม่</span>
+                            <button onclick="sendSticker('😭')" class="flex flex-col items-center gap-0.5 p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
+                                <span class="text-xl">😭</span><span class="text-[9px] text-gray-300">ซึ้งมาก</span>
+                            </button>
+                            <button onclick="sendSticker('🔥')" class="flex flex-col items-center gap-0.5 p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
+                                <span class="text-xl">🔥</span><span class="text-[9px] text-gray-300">ไฟลุก</span>
+                            </button>
+                            <button onclick="sendSticker('🎆')" class="flex flex-col items-center gap-0.5 p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
+                                <span class="text-xl">🎆</span><span class="text-[9px] text-gray-300">จุดพลุ</span>
+                            </button>
+                            <button onclick="sendSticker('🎉')" class="flex flex-col items-center gap-0.5 p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
+                                <span class="text-xl">🎉</span><span class="text-[9px] text-gray-300">ปาร์ตี้</span>
+                            </button>
+                            <button onclick="sendSticker('🥳')" class="flex flex-col items-center gap-0.5 p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
+                                <span class="text-xl">🥳</span><span class="text-[9px] text-gray-300">ปีใหม่</span>
                             </button>
                         </div>
                     </div>
 
                     <!-- Sound Effects Section -->
                     <div>
-                        <div class="flex items-center justify-between mb-2.5">
-                            <h3 class="text-sm font-semibold text-amber-300">เสียงเอฟเฟกต์ (Soundboard)</h3>
-                            <span class="text-[11px] text-gray-400">ดังที่จอหลัก</span>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-sm font-semibold text-amber-300">เสียงเอฟเฟกต์</h3>
+                            <button onclick="stopAllSfx()" class="text-[11px] bg-white/5 hover:bg-white/15 border border-white/15 text-gray-200 px-2.5 py-1 rounded-full transition">■ หยุดทุกเสียง</button>
                         </div>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <button onclick="playSfx('applause')" class="p-3 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/30 text-indigo-200 font-medium text-sm flex items-center justify-center gap-2 active:scale-95 transition">
-                                👏 ปรบมือ / เฮ
+                        <div class="flex items-center gap-2 mb-3 text-xs text-gray-400">
+                            <span>ความดัง</span>
+                            <input type="range" id="sfxVolSlider" min="0" max="100" value="100" oninput="sfxVolume = this.value / 100; document.getElementById('sfxVolText').textContent = this.value + '%'" class="flex-1 accent-orange-500 h-1.5 bg-white/20 rounded-lg cursor-pointer">
+                            <span id="sfxVolText" class="font-mono w-9 text-right">100%</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="playSfx('applause')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-gray-200 font-medium text-xs flex flex-col items-center gap-1 active:scale-95 transition">
+                                <span class="text-lg">👏</span><span>ปรบมือ</span>
                             </button>
-                            <button onclick="playSfx('horn')" class="p-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-rose-200 font-medium text-sm flex items-center justify-center gap-2 active:scale-95 transition">
-                                📣 แตรปาร์ตี้
+                            <button onclick="playSfx('horn')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-gray-200 font-medium text-xs flex flex-col items-center gap-1 active:scale-95 transition">
+                                <span class="text-lg">📣</span><span>แตร</span>
                             </button>
-                            <button onclick="playSfx('drum')" class="p-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-200 font-medium text-sm flex items-center justify-center gap-2 active:scale-95 transition">
-                                🥁 ตึ่งโป๊ะ!
+                            <button onclick="playSfx('drum')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-gray-200 font-medium text-xs flex flex-col items-center gap-1 active:scale-95 transition">
+                                <span class="text-lg">🥁</span><span>ตบมุก</span>
                             </button>
-                            <button onclick="playSfx('chime')" class="p-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-emerald-200 font-medium text-sm flex items-center justify-center gap-2 active:scale-95 transition">
-                                ✨ กริ๊งๆ ให้คะแนน
+                            <button onclick="playSfx('fail')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-gray-200 font-medium text-xs flex flex-col items-center gap-1 active:scale-95 transition">
+                                <span class="text-lg">😢</span><span>แป่ว</span>
+                            </button>
+                            <button onclick="playSfx('boom')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-gray-200 font-medium text-xs flex flex-col items-center gap-1 active:scale-95 transition">
+                                <span class="text-lg">💥</span><span>ตู้ม</span>
+                            </button>
+                            <button onclick="playSfx('chime')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-gray-200 font-medium text-xs flex flex-col items-center gap-1 active:scale-95 transition">
+                                <span class="text-lg">🔔</span><span>ติ๊งต่อง</span>
+                            </button>
+                            <button onclick="playSfx('spring')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-gray-200 font-medium text-xs flex flex-col items-center gap-1 active:scale-95 transition">
+                                <span class="text-lg">🌀</span><span>ดึ๋ง</span>
+                            </button>
+                            <button onclick="playSfx('tada')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-gray-200 font-medium text-xs flex flex-col items-center gap-1 active:scale-95 transition">
+                                <span class="text-lg">🎵</span><span>แต่นแต๊น</span>
+                            </button>
+                            <button onclick="playSfx('beep')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-gray-200 font-medium text-xs flex flex-col items-center gap-1 active:scale-95 transition">
+                                <span class="text-lg">⏱️</span><span>ติ๊ดๆๆ</span>
                             </button>
                         </div>
                     </div>
@@ -446,10 +476,14 @@
     <div id="inviteModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-[#1b1b26] border border-white/15 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl">
             <h3 class="text-xl font-bold text-white mb-1">ชวนเพื่อนจองเพลง</h3>
-            <p class="text-xs text-gray-400 mb-4">สแกน QR ด้วยมือถือ หรือใส่รหัสห้อง <span class="text-indigo-300 font-bold font-mono">MLXG37</span></p>
-            <div class="bg-white p-3 rounded-2xl inline-block mb-4 shadow-lg">
-                <img id="modalQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://longkaraoke.com" alt="QR Code" class="w-44 h-44">
+            <p class="text-xs text-gray-400 mb-3">สแกน QR ด้วยมือถือเพื่อเปิดห้อง <span class="text-indigo-300 font-bold font-mono">MLXG37</span></p>
+            <div class="bg-white p-3 rounded-2xl inline-block mb-3 shadow-lg">
+                <img id="modalQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://longkaraoke.com" alt="QR Code" class="w-40 h-40">
             </div>
+            <p id="inviteDomainDisplay" class="text-[11px] font-mono text-amber-300 bg-black/30 rounded-xl py-1.5 px-2 mb-3 break-all"></p>
+            <p class="text-[10px] text-gray-400 mb-4 leading-relaxed">
+                💡 QR นี้ใช้โดเมนปัจจุบันของคุณโดยอัตโนมัติ (ถ้าเปิดจากไฟล์ในเครื่อง ให้เอาขึ้นเว็บโฮสต์เช่น Vercel / Netlify เพื่อแชร์ลิงก์ให้มือถือสแกนเข้าได้ครับ)
+            </p>
             <div class="flex gap-2">
                 <button onclick="copyInviteLink()" class="flex-1 py-2.5 rounded-full border border-white/20 text-white text-sm font-medium hover:bg-white/10 transition">คัดลอกลิงก์</button>
                 <button onclick="closeModal('inviteModal')" class="flex-1 py-2.5 rounded-full btn-gradient-orange text-white text-sm font-medium hover:opacity-90 transition">ปิด</button>
@@ -488,6 +522,24 @@
                 เวอร์ชันนี้ปรับแต่งให้พร้อมนำไปเปลี่ยนโดเมนและเปิดใช้เองในกลุ่มเพื่อนหรือครอบครัวได้ทันทีครับ ดูแลสุขภาพ เดินทางปลอดภัย และสนุกกับการร้องเพลงนะครับ!
             </p>
             <button onclick="closeModal('supportModal')" class="w-full py-2.5 rounded-full btn-gradient-orange text-white text-sm font-medium">ตกลง ลุยเลย!</button>
+        </div>
+    </div>
+
+    <!-- YouTube API Key Modal -->
+    <div id="apiModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-[#1b1b26] border border-white/15 rounded-3xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center gap-2 mb-2">
+                <i data-lucide="key-round" class="w-5 h-5 text-amber-400"></i>
+                <h3 class="text-lg font-bold text-white">ตั้งค่า YouTube Data API Key</h3>
+            </div>
+            <p class="text-xs text-gray-400 mb-3 leading-relaxed">
+                ใส่ Key ฟรีจาก Google Cloud Console เพื่อให้ระบบค้นหาตรงจาก YouTube ได้เร็วและเสถียร 100% เหมือนเว็บใหญ่ๆ (ระบบจะจำ Key ไว้ในเบราว์เซอร์นี้เท่านั้น)
+            </p>
+            <input type="text" id="ytApiKeyInput" placeholder="วาง AIzaSy... ที่นี่" class="w-full bg-[#0f0e17] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono placeholder-gray-500 focus:outline-none focus:border-amber-400 mb-4">
+            <div class="flex gap-2">
+                <button onclick="clearApiKey()" class="py-2.5 px-4 rounded-full border border-white/15 text-gray-300 text-xs hover:bg-white/10 transition">ล้างค่า</button>
+                <button onclick="saveApiKey()" class="flex-1 py-2.5 rounded-full btn-gradient-orange text-white text-sm font-medium hover:opacity-90 transition">บันทึก API Key</button>
+            </div>
         </div>
     </div>
 
@@ -538,18 +590,8 @@
 
         function onPlayerError(event) {
             const errOverlay = document.getElementById('videoErrorOverlay');
-            const ytLink = document.getElementById('openYoutubeLink');
-            if (currentSong && currentSong.id) {
-                ytLink.href = `https://www.youtube.com/watch?v=${currentSong.id}`;
-            }
             errOverlay.classList.remove('hidden');
             errOverlay.classList.add('flex');
-        }
-
-        function openPopupPlayer() {
-            if (!currentSong || !currentSong.id) return;
-            const url = `https://www.youtube.com/watch?v=${currentSong.id}`;
-            window.open(url, 'KaraokePopup', 'width=854,height=480,menubar=no,toolbar=no,location=no,status=no');
         }
 
         function onPlayerStateChange(event) {
@@ -714,51 +756,61 @@
                     if (text) {
                         document.getElementById('searchInput').value = text;
                         handleSearch();
-                        return;
+                    } else {
+                        showToast('ไม่พบข้อความในคลิปบอร์ด');
                     }
+                } else {
+                    showToast('กรุณากดค้างที่ช่องค้นหาเพื่อวางลิงก์');
                 }
-                showToast('กรุณากดค้างที่ช่องค้นหาแล้วเลือก "วาง" นะครับ');
-            } catch (e) {
-                showToast('กรุณากดค้างที่ช่องค้นหาแล้วเลือก "วาง" นะครับ');
+            } catch (err) {
+                showToast('กรุณากดค้างที่ช่องค้นหาเพื่อวางลิงก์');
             }
-        }
-
-        // --- 5. Search & YouTube URL Parser ---
-        function extractYouTubeId(url) {
-            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=|shorts\/)([^#\&\?]*).*/;
-            const match = url.match(regExp);
-            return (match && match[2].length === 11) ? match[2] : null;
         }
 
         function handleSearch() {
-            const query = document.getElementById('searchInput').value.trim();
-            if (!query) {
-                showToast('พิมพ์ชื่อเพลง หรือวางลิงก์ YouTube ก่อนนะครับ');
+            const val = document.getElementById('searchInput').value.trim();
+            if (!val) {
+                showToast('กรุณาพิมพ์ชื่อเพลงหรือวางลิงก์ YouTube');
                 return;
             }
-            const ytId = extractYouTubeId(query);
-            if (ytId) {
-                const customSong = {
-                    id: ytId,
-                    title: `เพลงจาก YouTube (${ytId})`,
-                    artist: 'YouTube Link',
-                    duration: 'YouTube',
-                    genre: 'กำหนดเอง',
-                    introSkip: 0,
-                    thumb: `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`
+            const idMatch = val.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+            if (idMatch) {
+                const videoId = idMatch[1];
+                const song = {
+                    id: videoId,
+                    title: 'เพลงจากลิงก์ YouTube',
+                    artist: 'YouTube',
+                    duration: 'คาราโอเกะ',
+                    thumb: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
+                    introSkip: 15
                 };
-                addToQueue(customSong);
-                document.getElementById('searchInput').value = '';
-                switchTab('queue');
+                playNow(song);
+                showToast('กำลังเล่นเพลงจากลิงก์ YouTube');
                 return;
             }
-            // ค้นหาจาก YouTube มาแสดงในเว็บโดยตรง (ไม่ต้องออกไปหน้าอื่น)
-            searchYouTubeInApp(query);
+            searchYouTubeInApp(val);
         }
 
-        function filterSongs(genre) {
-            document.getElementById('searchInput').value = genre;
-            searchYouTubeInApp(genre);
+        function filterSongs(keyword) {
+            document.getElementById('searchInput').value = keyword;
+            searchYouTubeInApp(keyword);
+        }
+
+        function saveApiKey() {
+            const key = document.getElementById('ytApiKeyInput').value.trim();
+            if (!key) {
+                showToast('กรุณากรอก API Key ก่อนบันทึก');
+                return;
+            }
+            localStorage.setItem('yt_api_key', key);
+            closeModal('apiModal');
+            showToast('บันทึก YouTube API Key เรียบร้อย! ค้นหาได้ทันที');
+        }
+
+        function clearApiKey() {
+            localStorage.removeItem('yt_api_key');
+            document.getElementById('ytApiKeyInput').value = '';
+            showToast('ล้าง API Key แล้ว');
         }
 
         async function searchYouTubeInApp(query) {
@@ -776,53 +828,80 @@
                 </div>
             `;
 
-            // ลิสต์ Public API ที่ดึงผลค้นหา YouTube แบบไม่ต้องใช้ API Key (มีหลายตัวเผื่อสลับ)
-            const endpoints = [
-                `https://pipedapi.kavin.rocks/search?q=${encodeURIComponent(searchQuery)}&filter=videos`,
-                `https://pipedapi.tokhmi.xyz/search?q=${encodeURIComponent(searchQuery)}&filter=videos`,
-                `https://inv.tux.pizza/api/v1/search?q=${encodeURIComponent(searchQuery)}&type=video`,
-                `https://vid.puffyan.us/api/v1/search?q=${encodeURIComponent(searchQuery)}&type=video`
-            ];
-
             let results = [];
-            for (const url of endpoints) {
+            const apiKey = localStorage.getItem('yt_api_key');
+
+            // 1) ถ้ามี YouTube Data API Key ของตัวเอง -> ค้นหาตรงจาก YouTube (เร็วและเสถียร 100%)
+            if (apiKey) {
                 try {
-                    const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
-                    if (!res.ok) continue;
-                    const data = await res.json();
-
-                    if (Array.isArray(data.items)) {
-                        // Piped format
-                        results = data.items
-                            .filter(item => item.type === 'stream' && item.url)
-                            .map(item => {
-                                const idMatch = item.url.match(/v=([a-zA-Z0-9_-]{11})/);
-                                return idMatch ? {
-                                    id: idMatch[1],
-                                    title: item.title,
-                                    artist: item.uploaderName || 'YouTube',
-                                    duration: item.duration > 0 ? formatDuration(item.duration) : 'คาราโอเกะ',
-                                    thumb: item.thumbnail || `https://img.youtube.com/vi/${idMatch[1]}/hqdefault.jpg`,
+                    const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=15&q=${encodeURIComponent(searchQuery)}&key=${encodeURIComponent(apiKey)}`;
+                    const res = await fetch(url);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (Array.isArray(data.items)) {
+                            results = data.items
+                                .filter(item => item.id && item.id.videoId)
+                                .map(item => ({
+                                    id: item.id.videoId,
+                                    title: item.snippet.title,
+                                    artist: item.snippet.channelTitle || 'YouTube',
+                                    duration: 'คาราโอเกะ',
+                                    thumb: item.snippet.thumbnails?.medium?.url || `https://img.youtube.com/vi/${item.id.videoId}/hqdefault.jpg`,
                                     introSkip: 15
-                                } : null;
-                            }).filter(Boolean);
-                    } else if (Array.isArray(data)) {
-                        // Invidious format
-                        results = data
-                            .filter(item => item.videoId)
-                            .map(item => ({
-                                id: item.videoId,
-                                title: item.title,
-                                artist: item.author || 'YouTube',
-                                duration: item.lengthSeconds ? formatDuration(item.lengthSeconds) : 'คาราโอเกะ',
-                                thumb: `https://img.youtube.com/vi/${item.videoId}/hqdefault.jpg`,
-                                introSkip: 15
-                            }));
+                                }));
+                        }
                     }
-
-                    if (results.length > 0) break;
                 } catch (err) {
-                    // ลอง endpoint ถัดไปอัตโนมัติ
+                    // ตกไปลอง Public API ด้านล่าง
+                }
+            }
+
+            // 2) ลิสต์ Public API สำรอง (กรณีไม่ได้ใส่ API Key)
+            if (results.length === 0) {
+                const endpoints = [
+                    `https://pipedapi.kavin.rocks/search?q=${encodeURIComponent(searchQuery)}&filter=videos`,
+                    `https://pipedapi.tokhmi.xyz/search?q=${encodeURIComponent(searchQuery)}&filter=videos`,
+                    `https://inv.tux.pizza/api/v1/search?q=${encodeURIComponent(searchQuery)}&type=video`,
+                    `https://vid.puffyan.us/api/v1/search?q=${encodeURIComponent(searchQuery)}&type=video`
+                ];
+
+                for (const url of endpoints) {
+                    try {
+                        const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
+                        if (!res.ok) continue;
+                        const data = await res.json();
+
+                        if (Array.isArray(data.items)) {
+                            results = data.items
+                                .filter(item => item.type === 'stream' && item.url)
+                                .map(item => {
+                                    const idMatch = item.url.match(/v=([a-zA-Z0-9_-]{11})/);
+                                    return idMatch ? {
+                                        id: idMatch[1],
+                                        title: item.title,
+                                        artist: item.uploaderName || 'YouTube',
+                                        duration: item.duration > 0 ? formatDuration(item.duration) : 'คาราโอเกะ',
+                                        thumb: item.thumbnail || `https://img.youtube.com/vi/${idMatch[1]}/hqdefault.jpg`,
+                                        introSkip: 15
+                                    } : null;
+                                }).filter(Boolean);
+                        } else if (Array.isArray(data)) {
+                            results = data
+                                .filter(item => item.videoId)
+                                .map(item => ({
+                                    id: item.videoId,
+                                    title: item.title,
+                                    artist: item.author || 'YouTube',
+                                    duration: item.lengthSeconds ? formatDuration(item.lengthSeconds) : 'คาราโอเกะ',
+                                    thumb: `https://img.youtube.com/vi/${item.videoId}/hqdefault.jpg`,
+                                    introSkip: 15
+                                }));
+                        }
+
+                        if (results.length > 0) break;
+                    } catch (err) {
+                        // ลอง endpoint ถัดไปอัตโนมัติ
+                    }
                 }
             }
 
@@ -833,12 +912,15 @@
                 renderSearchResults(results);
             } else {
                 titleEl.textContent = 'ค้นหาไม่สำเร็จชั่วคราว';
-                countEl.textContent = 'ลองอีกครั้ง';
+                countEl.textContent = 'แนะนำใส่ API Key';
                 container.innerHTML = `
-                    <div class="bg-[#0f0e17] border border-rose-500/30 rounded-2xl p-4 text-center space-y-3">
-                        <div class="text-xs text-gray-300">เซิร์ฟเวอร์ค้นหาฟรีทำงานหนักเกินไปในขณะนี้ สามารถกดค้นหาบน YouTube แล้วก๊อปลิงก์มาวางแทนได้ครับ</div>
-                        <button onclick="openYouTubeSearch('${searchQuery.replace(/'/g, "\\'")}')" class="btn-gradient-orange text-white text-xs font-medium px-4 py-2 rounded-full">
-                            เปิดค้นหาบน YouTube
+                    <div class="bg-[#0f0e17] border border-amber-500/30 rounded-2xl p-4 text-center space-y-3">
+                        <div class="text-xs text-gray-300 leading-relaxed">
+                            เซิร์ฟเวอร์ค้นหาฟรีทำงานหนักเกินไปครับ<br>
+                            กดปุ่มด้านล่างเพื่อใส่ <b>YouTube API Key</b> (ฟรี) แล้วจะค้นหาได้เร็วและเสถียร 100% ครบจบในเว็บนี้เลย!
+                        </div>
+                        <button onclick="openModal('apiModal')" class="btn-gradient-orange text-white text-xs font-medium px-4 py-2 rounded-full">
+                            ตั้งค่า YouTube API Key
                         </button>
                     </div>
                 `;
@@ -946,26 +1028,32 @@
             const currentUrl = window.location.href;
             if (id === 'inviteModal') {
                 document.getElementById('modalQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentUrl)}`;
+                document.getElementById('inviteDomainDisplay').textContent = currentUrl;
             }
             if (id === 'tvModal') {
                 document.getElementById('tvUrlDisplay').textContent = window.location.hostname || 'your-domain.com';
+            }
+            if (id === 'apiModal') {
+                document.getElementById('ytApiKeyInput').value = localStorage.getItem('yt_api_key') || '';
             }
         }
 
         function closeModal(id) {
             const el = document.getElementById(id);
+            if (!el) return;
             el.classList.add('hidden');
             el.classList.remove('flex');
         }
 
         function copyInviteLink() {
+            const url = window.location.href;
             const temp = document.createElement('textarea');
-            temp.value = window.location.href;
+            temp.value = url;
             document.body.appendChild(temp);
             temp.select();
             document.execCommand('copy');
             document.body.removeChild(temp);
-            showToast('คัดลอกลิงก์ห้องแล้ว!');
+            showToast('คัดลอกลิงก์ชวนเพื่อนแล้ว!');
         }
 
         function toggleFullscreen() {
@@ -976,9 +1064,10 @@
             }
         }
 
-        // --- 8. Stickers & Tone.js Sound Effects ---
+        // --- 8. Stickers & Sound Effects ---
         function sendSticker(emoji) {
             const overlay = document.getElementById('stickerOverlay');
+            if (!overlay) return;
             const el = document.createElement('div');
             el.className = 'floating-sticker text-4xl sm:text-5xl';
             el.textContent = emoji;
@@ -987,30 +1076,64 @@
             setTimeout(() => el.remove(), 3000);
         }
 
+        let sfxVolume = 1;
+        function stopAllSfx() {
+            Tone.Transport.stop();
+            showToast('หยุดเสียงเอฟเฟกต์แล้ว');
+        }
+
         async function playSfx(type) {
             await Tone.start();
             const now = Tone.now();
+            const volOffset = sfxVolume === 0 ? -60 : 20 * Math.log10(sfxVolume);
             if (type === 'chime') {
                 const synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                synth.volume.value = volOffset;
                 synth.triggerAttackRelease(["C5", "E5", "G5", "C6"], "8n", now);
+            } else if (type === 'tada') {
+                const synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                synth.volume.value = volOffset;
+                synth.triggerAttackRelease(["C4", "E4", "G4"], "16n", now);
+                synth.triggerAttackRelease(["C5", "E5", "G5"], "4n", now + 0.15);
             } else if (type === 'horn') {
                 const osc = new Tone.Oscillator(440, "sawtooth").toDestination();
-                osc.volume.value = -8;
+                osc.volume.value = -8 + volOffset;
                 osc.start(now).stop(now + 0.15);
-                osc.frequency.setValueAtTime(520, now + 0.18);
                 const osc2 = new Tone.Oscillator(520, "sawtooth").toDestination();
-                osc2.volume.value = -8;
+                osc2.volume.value = -8 + volOffset;
                 osc2.start(now + 0.18).stop(now + 0.5);
             } else if (type === 'drum') {
                 const membrane = new Tone.MembraneSynth().toDestination();
+                membrane.volume.value = volOffset;
                 membrane.triggerAttackRelease("C2", "8n", now);
                 membrane.triggerAttackRelease("G1", "4n", now + 0.18);
+            } else if (type === 'fail') {
+                const synth = new Tone.Synth().toDestination();
+                synth.volume.value = volOffset;
+                synth.triggerAttackRelease("E3", "8n", now);
+                synth.triggerAttackRelease("Eb3", "8n", now + 0.2);
+                synth.triggerAttackRelease("D3", "4n", now + 0.4);
+            } else if (type === 'boom') {
+                const membrane = new Tone.MembraneSynth({ pitchDecay: 0.2, octaves: 4 }).toDestination();
+                membrane.volume.value = volOffset;
+                membrane.triggerAttackRelease("C1", "2n", now);
+            } else if (type === 'spring') {
+                const synth = new Tone.Synth().toDestination();
+                synth.volume.value = volOffset;
+                synth.triggerAttackRelease("C4", "8n", now);
+                synth.frequency.exponentialRampToValueAtTime(880, now + 0.25);
+            } else if (type === 'beep') {
+                const synth = new Tone.Synth().toDestination();
+                synth.volume.value = volOffset;
+                synth.triggerAttackRelease("A5", "32n", now);
+                synth.triggerAttackRelease("A5", "32n", now + 0.12);
+                synth.triggerAttackRelease("A5", "32n", now + 0.24);
             } else if (type === 'applause') {
                 const noise = new Tone.NoiseSynth({
                     noise: { type: "pink" },
                     envelope: { attack: 0.05, decay: 0.6, sustain: 0.1 }
                 }).toDestination();
-                noise.volume.value = -10;
+                noise.volume.value = -10 + volOffset;
                 noise.triggerAttackRelease("2n", now);
             }
         }

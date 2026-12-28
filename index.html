@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Long Karaoke 2570 - ร้องคาราโอเกะฟรีจาก YouTube</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Kanit & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tone.js for Sound Effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Kanit', 'Inter', sans-serif;
+            background-color: #0b0a12;
+            color: #fffffe;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease;
+        }
+        /* Theme Variables */
+        :root {
+            --accent-1: #ff512f;
+            --accent-2: #f09819;
+            --glow-color: rgba(255, 81, 47, 0.35);
+            --bg-panel: #14131d;
+        }
+        body.theme-neon {
+            --accent-1: #7f5af0;
+            --accent-2: #e53170;
+            --glow-color: rgba(229, 49, 112, 0.4);
+            --bg-panel: #13101e;
+        }
+        body.theme-cyber {
+            --accent-1: #00b09b;
+            --accent-2: #96c93d;
+            --glow-color: rgba(0, 176, 155, 0.4);
+            --bg-panel: #0e1717;
+        }
+        /* Custom festive lights bar */
+        .festive-lights {
+            height: 5px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--accent-1) 0px, var(--accent-1) 10px,
+                transparent 10px, transparent 18px,
+                var(--accent-2) 18px, var(--accent-2) 28px,
+                transparent 28px, transparent 36px,
+                #7f5af0 36px, #7f5af0 46px,
+                transparent 46px, transparent 54px
+            );
+            opacity: 0.9;
+            box-shadow: 0 2px 12px var(--glow-color);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #16161a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2e2e3a;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff8906;
+        }
+        /* Floating Sticker Animation */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.8) rotate(0deg);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-45vh) scale(1.2) rotate(10deg);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-85vh) scale(1) rotate(-10deg);
+                opacity: 0;
+            }
+        }
+        .floating-sticker {
+            position: absolute;
+            bottom: 10%;
+            pointer-events: none;
+            z-index: 50;
+            animation: floatUp 3s ease-out forwards;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+        }
+        /* Gradient Buttons */
+        .btn-gradient {
+            background: linear-gradient(90deg, var(--accent-1) 0%, var(--accent-2) 100%);
+        }
+        .btn-gradient-orange {
+            background: linear-gradient(90deg, var(--accent-1) 0%, var(--accent-2) 100%);
+            box-shadow: 0 4px 15px var(--glow-color);
+        }
+        .btn-gradient-purple {
+            background: linear-gradient(90deg, #7f5af0 0%, #e53170 100%);
+        }
+        .bg-panel {
+            background-color: var(--bg-panel);
+        }
+        /* Responsive safe height for mobile & iPad */
+        .app-height {
+            height: 100vh;
+            height: 100dvh;
+        }
+    </style>
+</head>
+<body class="app-height flex flex-col overflow-hidden select-none">
+
+    <!-- Festive Top Lights -->
+    <div class="festive-lights w-full shrink-0"></div>
+
+    <!-- Header -->
+    <header class="bg-panel/95 backdrop-blur-md border-b border-white/10 px-2.5 sm:px-4 py-2 flex items-center justify-between gap-1.5 shrink-0 z-30">
+        <!-- Left: Brand & Room Info -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl btn-gradient-orange flex items-center justify-center shrink-0">
+                <span class="text-base sm:text-xl">🎤</span>
+            </div>
+            <div class="flex items-center gap-1 min-w-0">
+                <h1 class="font-bold text-sm sm:text-lg tracking-tight text-white truncate">Long <span class="text-orange-400">Karaoke</span></h1>
+                <span class="hidden sm:inline-block text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 px-1.5 py-0.5 rounded-full">2570</span>
+            </div>
+            <div class="hidden md:flex items-center gap-1 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full text-[11px] shrink-0">
+                <span class="text-gray-400">ห้อง</span>
+                <span id="roomCodeBadge" class="font-mono font-bold text-indigo-300">MLXG37</span>
+            </div>
+            <button onclick="toggleSkipIntro()" id="skipIntroBtn" class="hidden xl:flex items-center gap-1.5 bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 px-2.5 py-1 rounded-full text-xs transition hover:bg-emerald-500/25 shrink-0">
+                <i data-lucide="scissors" class="w-3.5 h-3.5"></i>
+                <span>ตัดท่อนต้น: เปิด</span>
+            </button>
+        </div>
+
+        <!-- Right: Actions -->
+        <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="cycleTheme()" title="เปลี่ยนธีมสี" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-gray-200 transition">
+                <i data-lucide="palette" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="openModal('tvModal')" class="hidden sm:flex items-center gap-1 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 px-2.5 py-1.5 rounded-full text-xs transition">
+                <i data-lucide="tv" class="w-3.5 h-3.5"></i>
+                <span class="hidden md:inline">ขึ้นจอทีวี</span>
+            </button>
+            <button onclick="openModal('inviteModal')" class="flex items-center gap-1 bg-white/10 hover:bg-white/20 border border-white/15 text-white px-2.5 py-1.5 rounded-full text-xs font-medium transition">
+                <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+                <span class="hidden md:inline">ชวนเพื่อน</span>
+            </button>
+            <button onclick="openModal('supportModal')" class="btn-gradient-orange text-white p-1.5 sm:px-2.5 sm:py-1.5 rounded-full text-xs font-medium flex items-center gap-1 hover:opacity-90 transition">
+                <i data-lucide="heart" class="w-3.5 h-3.5 fill-current"></i>
+                <span class="hidden lg:inline">สนับสนุน</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Now Playing Ticker Bar (Desktop & iPad) -->
+    <div class="hidden sm:flex bg-[#0f0e16] border-b border-white/5 px-4 py-1.5 items-center justify-between text-xs text-gray-300 shrink-0">
+        <div class="flex items-center gap-2 overflow-hidden">
+            <span class="bg-rose-500/20 text-rose-400 border border-rose-500/30 px-2 py-0.5 rounded-md font-medium shrink-0">กำลังเล่น</span>
+            <span id="tickerCurrent" class="font-medium text-white truncate max-w-[200px] md:max-w-xs">ยังไม่มีเพลงในคิว</span>
+            <span class="text-gray-600">|</span>
+            <span class="bg-white/5 text-gray-400 px-2 py-0.5 rounded-md shrink-0">ถัดไป</span>
+            <span id="tickerNext" class="text-indigo-300 truncate max-w-[160px] md:max-w-xs">-</span>
+            <span id="tickerQueueCount" class="text-xs text-amber-400 font-medium shrink-0">+0 เพลง</span>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+            <span id="clockDisplay" class="font-mono text-gray-400">20:33 น.</span>
+        </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
+
+        <!-- Left Area: Video Stage & Player Controls -->
+        <main class="w-full lg:flex-1 flex flex-col bg-black relative shrink-0 lg:shrink">
+            <!-- Video Container (Fixed 16:9 on mobile/iPad, full flex on desktop) -->
+            <div class="relative w-full aspect-video lg:aspect-auto lg:flex-1 bg-[#09090d] flex items-center justify-center overflow-hidden">
+                <!-- Floating Stickers Overlay -->
+                <div id="stickerOverlay" class="absolute inset-0 pointer-events-none overflow-hidden z-20"></div>
+
+                <!-- YouTube Iframe Container -->
+                <div id="player" class="w-full h-full"></div>
+
+                <!-- YouTube Error Fallback Overlay -->
+                <div id="videoErrorOverlay" class="hidden absolute inset-0 bg-[#12101a]/95 backdrop-blur-sm flex-col items-center justify-center p-4 text-center z-20">
+                    <div class="text-4xl mb-2">⚠️</div>
+                    <h3 class="text-base sm:text-lg font-bold text-white mb-1">วิดีโอนี้ไม่สามารถเล่นในกรอบเว็บได้</h3>
+                    <p class="text-xs text-gray-400 mb-4 max-w-xs">เจ้าของเพลงตั้งค่าปิดการเล่นบนเว็บอื่น (Embed) สามารถกดเปิดใน YouTube หรือข้ามไปเพลงถัดไปได้ครับ</p>
+                    <div class="flex flex-wrap items-center justify-center gap-2">
+                        <a id="openYoutubeLink" href="#" target="_blank" class="bg-red-600 hover:bg-red-500 text-white text-xs font-medium px-4 py-2 rounded-full transition flex items-center gap-1.5">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> เปิดใน YouTube
+                        </a>
+                        <button onclick="skipNext()" class="btn-gradient-orange text-white text-xs font-medium px-4 py-2 rounded-full transition">ข้ามไปเพลงถัดไป</button>
+                    </div>
+                </div>
+
+                <!-- Empty State Overlay -->
+                <div id="emptyStage" class="absolute inset-0 bg-[#0f0e17] flex flex-col items-center justify-center p-4 sm:p-6 text-center z-10">
+                    <div class="inline-flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/30 text-amber-300 px-3 py-1 rounded-full text-xs mb-3 sm:mb-5">
+                        <span>✨</span> Happy New Year 2570
+                    </div>
+                    <div class="text-4xl sm:text-6xl mb-2 sm:mb-4 animate-bounce">🎤</div>
+                    <h2 class="text-lg sm:text-2xl lg:text-3xl font-bold text-white mb-1.5">เลือกเพลงแล้วมาร้องกันเลย!</h2>
+                    <p class="text-gray-400 text-xs sm:text-sm max-w-md mb-4 sm:mb-6">กดจองเพลงจากแท็บค้นหา หรือวางลิงก์ YouTube เพื่อเริ่มร้องคาราโอเกะได้ทันที</p>
+                    <button onclick="playSampleQueue()" class="btn-gradient-orange text-white font-semibold px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm shadow-lg hover:scale-105 transition flex items-center gap-2">
+                        <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                        <span>เปิดเพลงฮิตตัวอย่างเลย</span>
+                    </button>
+                </div>
+
+                <!-- Floating Mini QR Code on Video (Desktop Only) -->
+                <div onclick="openModal('inviteModal')" class="hidden xl:flex flex-col items-center bg-white p-1.5 rounded-xl shadow-2xl absolute top-4 right-4 z-30 cursor-pointer hover:scale-105 transition">
+                    <img id="miniQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=https://longkaraoke.com" alt="QR" class="w-16 h-16 rounded">
+                    <span class="text-[9px] font-bold text-gray-800 mt-1">Scan สั่งจากมือถือ</span>
+                    <span class="text-[9px] font-bold text-rose-600 font-mono">MLXG37</span>
+                </div>
+            </div>
+
+            <!-- Player Control Bar -->
+            <div class="bg-panel border-t border-white/10 px-3 sm:px-4 py-2 flex items-center justify-between gap-2 shrink-0 z-30">
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <button onclick="togglePlayPause()" id="playPauseBtn" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full btn-gradient-orange flex items-center justify-center text-white shadow-md hover:opacity-90 transition">
+                        <i data-lucide="play" id="playPauseIcon" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                    </button>
+                    <button onclick="restartSong()" title="ร้องใหม่" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-gray-300 transition">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="skipNext()" title="ข้ามเพลง" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-gray-300 transition">
+                        <i data-lucide="skip-forward" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="seekRelative(-10)" class="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-gray-300 transition">
+                        <span>-10 วิ</span>
+                    </button>
+                    <button onclick="seekRelative(10)" class="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-gray-300 transition">
+                        <span>+10 วิ</span>
+                    </button>
+                </div>
+
+                <!-- Volume Control -->
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <button onclick="toggleMute()" class="text-gray-400 hover:text-white">
+                        <i data-lucide="volume-2" id="volIcon" class="w-4 h-4"></i>
+                    </button>
+                    <input type="range" id="volumeSlider" min="0" max="100" value="100" oninput="setVolume(this.value)" class="w-16 sm:w-28 accent-orange-500 h-1.5 bg-white/20 rounded-lg cursor-pointer">
+                    <span id="volumeText" class="hidden sm:inline text-xs font-mono text-gray-400 w-7">100</span>
+                </div>
+
+                <!-- Fullscreen -->
+                <div class="flex items-center gap-1.5">
+                    <button onclick="toggleFullscreen()" title="เต็มจอ" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-gray-300 transition">
+                        <i data-lucide="maximize" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar / Bottom Panel on Mobile & iPad -->
+        <aside class="flex-1 lg:flex-none w-full lg:w-[390px] xl:w-[420px] bg-panel border-t lg:border-t-0 lg:border-l border-white/10 flex flex-col overflow-hidden z-20">
+            <!-- Navigation Tabs -->
+            <div class="flex border-b border-white/10 px-2 pt-2 gap-1 shrink-0 overflow-x-auto">
+                <button onclick="switchTab('search')" id="tab-search" class="tab-btn flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 text-xs font-medium border-b-2 border-orange-500 text-orange-400 whitespace-nowrap transition">
+                    <i data-lucide="search" class="w-3.5 h-3.5"></i> ค้นหา
+                </button>
+                <button onclick="switchTab('playlist')" id="tab-playlist" class="tab-btn flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 text-xs font-medium border-b-2 border-transparent text-gray-400 hover:text-gray-200 whitespace-nowrap transition">
+                    <i data-lucide="disc-3" class="w-3.5 h-3.5"></i> เพลย์ลิสต์
+                </button>
+                <button onclick="switchTab('queue')" id="tab-queue" class="tab-btn flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 text-xs font-medium border-b-2 border-transparent text-gray-400 hover:text-gray-200 whitespace-nowrap transition">
+                    <i data-lucide="list-music" class="w-3.5 h-3.5"></i> คิว
+                    <span id="queueBadge" class="bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+                </button>
+                <button onclick="switchTab('effects')" id="tab-effects" class="tab-btn flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 text-xs font-medium border-b-2 border-transparent text-gray-400 hover:text-gray-200 whitespace-nowrap transition">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> เอฟเฟกต์
+                </button>
+            </div>
+
+            <!-- Tab Content Area -->
+            <div class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-4">
+
+                <!-- TAB: SEARCH -->
+                <div id="content-search" class="space-y-4">
+                    <!-- Search Input -->
+                    <div class="flex gap-2">
+                        <div class="relative flex-1">
+                            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="searchInput" onkeydown="if(event.key==='Enter') handleSearch()" placeholder="ชื่อเพลง ศิลปิน หรือวางลิงก์ YouTube..." class="w-full bg-[#0f0e17] border border-white/15 rounded-full pl-10 pr-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-orange-500 transition">
+                        </div>
+                        <button onclick="handleSearch()" class="btn-gradient-orange text-white font-medium px-5 rounded-full text-sm shrink-0 hover:opacity-90 transition shadow-md">
+                            ค้นหา
+                        </button>
+                    </div>
+
+                    <!-- Singer Name -->
+                    <div class="flex items-center gap-2 bg-[#0f0e17] border border-white/10 rounded-xl px-3 py-2">
+                        <i data-lucide="mic" class="w-4 h-4 text-indigo-400"></i>
+                        <input type="text" id="singerNameInput" value="เจ้าบ้าน" placeholder="ชื่อผู้ร้อง..." class="bg-transparent text-sm text-white focus:outline-none flex-1">
+                        <span class="text-[11px] text-gray-500">ชื่อผู้จอง</span>
+                    </div>
+
+                    <!-- Genre Pills -->
+                    <div>
+                        <p class="text-xs text-gray-400 mb-2">ยังไม่รู้จะร้องเพลงอะไร? ลองเลือกหมวด</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="filterSongs('ทั้งหมด')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-orange-500/20 hover:text-orange-300 border border-white/10 text-xs transition">ทั้งหมด</button>
+                            <button onclick="filterSongs('สตริงยุค 90')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-orange-500/20 hover:text-orange-300 border border-white/10 text-xs transition">สตริงยุค 90</button>
+                            <button onclick="filterSongs('ลูกทุ่ง')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-orange-500/20 hover:text-orange-300 border border-white/10 text-xs transition">ลูกทุ่ง</button>
+                            <button onclick="filterSongs('เพื่อชีวิต')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-orange-500/20 hover:text-orange-300 border border-white/10 text-xs transition">เพื่อชีวิต</button>
+                            <button onclick="filterSongs('ปีใหม่')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-orange-500/20 hover:text-orange-300 border border-white/10 text-xs transition">ปีใหม่ & ปาร์ตี้</button>
+                        </div>
+                    </div>
+
+                    <!-- Song Results List -->
+                    <div>
+                        <h3 class="text-xs font-semibold text-gray-300 mb-2.5 flex items-center justify-between">
+                            <span>เพลงฮิตที่คนร้องเยอะสุด</span>
+                            <span id="searchCount" class="text-gray-500 font-normal">6 เพลง</span>
+                        </h3>
+                        <div id="songList" class="space-y-2.5">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: PLAYLIST -->
+                <div id="content-playlist" class="hidden space-y-3">
+                    <h3 class="text-sm font-semibold text-white mb-2">เพลย์ลิสต์แนะนำสำหรับปีใหม่ 2570</h3>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div onclick="filterSongs('ปีใหม่'); switchTab('search');" class="p-3.5 rounded-2xl bg-gradient-to-br from-amber-600/30 to-orange-900/40 border border-amber-500/30 cursor-pointer hover:scale-[1.02] transition">
+                            <div class="text-2xl mb-1">🎉</div>
+                            <div class="font-bold text-sm text-white">ปีใหม่ & งานเลี้ยง</div>
+                            <div class="text-[11px] text-amber-200/80">เปิดงาน นับถอยหลัง</div>
+                        </div>
+                        <div onclick="filterSongs('สตริงยุค 90'); switchTab('search');" class="p-3.5 rounded-2xl bg-gradient-to-br from-indigo-600/30 to-purple-900/40 border border-indigo-500/30 cursor-pointer hover:scale-[1.02] transition">
+                            <div class="text-2xl mb-1">🎸</div>
+                            <div class="font-bold text-sm text-white">ร็อคไทย ยุค 90</div>
+                            <div class="text-[11px] text-indigo-200/80">ตะโกนให้สุดเสียง</div>
+                        </div>
+                        <div onclick="filterSongs('ลูกทุ่ง'); switchTab('search');" class="p-3.5 rounded-2xl bg-gradient-to-br from-emerald-600/30 to-teal-900/40 border border-emerald-500/30 cursor-pointer hover:scale-[1.02] transition">
+                            <div class="text-2xl mb-1">💃</div>
+                            <div class="font-bold text-sm text-white">ลูกทุ่งม่วนๆ</div>
+                            <div class="text-[11px] text-emerald-200/80">โจ๊ะๆ เต้นกระจาย</div>
+                        </div>
+                        <div onclick="filterSongs('เพื่อชีวิต'); switchTab('search');" class="p-3.5 rounded-2xl bg-gradient-to-br from-rose-600/30 to-red-900/40 border border-rose-500/30 cursor-pointer hover:scale-[1.02] transition">
+                            <div class="text-2xl mb-1">🍺</div>
+                            <div class="font-bold text-sm text-white">เพื่อชีวิต</div>
+                            <div class="text-[11px] text-rose-200/80">ซึ้งๆ วงเหล้า</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: QUEUE -->
+                <div id="content-queue" class="hidden space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-semibold text-white">คิวเพลงที่รอเล่น</h3>
+                        <button onclick="clearQueue()" class="text-xs text-rose-400 hover:text-rose-300">ล้างคิวทั้งหมด</button>
+                    </div>
+                    <div id="queueList" class="space-y-2">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- TAB: EFFECTS & STICKERS -->
+                <div id="content-effects" class="hidden space-y-5">
+                    <!-- Stickers Section -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2.5">
+                            <h3 class="text-sm font-semibold text-purple-300">ส่งสติกเกอร์</h3>
+                            <span class="text-[11px] text-gray-400">กดรัวๆ ได้ ลอยขึ้นจอทันที</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2">
+                            <button onclick="sendSticker('❤️')" class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
+                                <span class="text-2xl">❤️</span><span class="text-[10px] text-gray-300">หัวใจ</span>
+                            </button>
+                            <button onclick="sendSticker('👍')" class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
+                                <span class="text-2xl">👍</span><span class="text-[10px] text-gray-300">ไลก์</span>
+                            </button>
+                            <button onclick="sendSticker('👏')" class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
+                                <span class="text-2xl">👏</span><span class="text-[10px] text-gray-300">ปรบมือ</span>
+                            </button>
+                            <button onclick="sendSticker('🥂')" class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
+                                <span class="text-2xl">🥂</span><span class="text-[10px] text-gray-300">ชนแก้ว</span>
+                            </button>
+                            <button onclick="sendSticker('🌹')" class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
+                                <span class="text-2xl">🌹</span><span class="text-[10px] text-gray-300">ดอกไม้</span>
+                            </button>
+                            <button onclick="sendSticker('🔥')" class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
+                                <span class="text-2xl">🔥</span><span class="text-[10px] text-gray-300">ไฟลุก</span>
+                            </button>
+                            <button onclick="sendSticker('🎆')" class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
+                                <span class="text-2xl">🎆</span><span class="text-[10px] text-gray-300">จุดพลุ</span>
+                            </button>
+                            <button onclick="sendSticker('🥳')" class="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 active:scale-90 transition">
+                                <span class="text-2xl">🥳</span><span class="text-[10px] text-gray-300">ปีใหม่</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sound Effects Section -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2.5">
+                            <h3 class="text-sm font-semibold text-amber-300">เสียงเอฟเฟกต์ (Soundboard)</h3>
+                            <span class="text-[11px] text-gray-400">ดังที่จอหลัก</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button onclick="playSfx('applause')" class="p-3 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/30 text-indigo-200 font-medium text-sm flex items-center justify-center gap-2 active:scale-95 transition">
+                                👏 ปรบมือ / เฮ
+                            </button>
+                            <button onclick="playSfx('horn')" class="p-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-rose-200 font-medium text-sm flex items-center justify-center gap-2 active:scale-95 transition">
+                                📣 แตรปาร์ตี้
+                            </button>
+                            <button onclick="playSfx('drum')" class="p-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-200 font-medium text-sm flex items-center justify-center gap-2 active:scale-95 transition">
+                                🥁 ตึ่งโป๊ะ!
+                            </button>
+                            <button onclick="playSfx('chime')" class="p-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-emerald-200 font-medium text-sm flex items-center justify-center gap-2 active:scale-95 transition">
+                                ✨ กริ๊งๆ ให้คะแนน
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </aside>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#232333] border border-emerald-400/50 text-white px-4 py-2.5 rounded-full text-xs sm:text-sm shadow-2xl z-50 transition-all duration-300 opacity-0 pointer-events-none flex items-center gap-2">
+        <span class="text-emerald-400">✔</span>
+        <span id="toastMsg">จองเพลงแล้ว</span>
+    </div>
+
+    <!-- Invite Modal -->
+    <div id="inviteModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-[#1b1b26] border border-white/15 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl">
+            <h3 class="text-xl font-bold text-white mb-1">ชวนเพื่อนจองเพลง</h3>
+            <p class="text-xs text-gray-400 mb-4">สแกน QR ด้วยมือถือ หรือใส่รหัสห้อง <span class="text-indigo-300 font-bold font-mono">MLXG37</span></p>
+            <div class="bg-white p-3 rounded-2xl inline-block mb-4 shadow-lg">
+                <img id="modalQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://longkaraoke.com" alt="QR Code" class="w-44 h-44">
+            </div>
+            <div class="flex gap-2">
+                <button onclick="copyInviteLink()" class="flex-1 py-2.5 rounded-full border border-white/20 text-white text-sm font-medium hover:bg-white/10 transition">คัดลอกลิงก์</button>
+                <button onclick="closeModal('inviteModal')" class="flex-1 py-2.5 rounded-full btn-gradient-orange text-white text-sm font-medium hover:opacity-90 transition">ปิด</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TV Modal -->
+    <div id="tvModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-[#1b1b26] border border-white/15 rounded-3xl max-w-md w-full p-6 shadow-2xl">
+            <h3 class="text-xl font-bold text-indigo-300 mb-1">ขึ้นจอทีวี</h3>
+            <p class="text-xs text-gray-400 mb-4">เลือกวิธีเปิดคาราโอเกะบนจอใหญ่</p>
+            <div class="space-y-4 text-sm text-gray-300">
+                <div class="bg-black/40 p-4 rounded-2xl border border-white/10">
+                    <div class="font-semibold text-white mb-1">1. เปิดผ่านเบราว์เซอร์ทีวี</div>
+                    <p class="text-xs text-gray-400 mb-2">พิมพ์ URL ของเว็บคุณบนทีวี แล้วเชื่อมต่อเข้าห้องเดียวกัน</p>
+                    <div class="bg-[#0f0e17] text-amber-400 font-mono font-bold text-center py-2 rounded-xl border border-dashed border-amber-500/40">
+                        <span id="tvUrlDisplay">your-domain.com/tv</span>
+                    </div>
+                </div>
+                <div class="bg-black/40 p-4 rounded-2xl border border-white/10">
+                    <div class="font-semibold text-white mb-1">2. สะท้อนหน้าจอ (AirPlay / Cast)</div>
+                    <p class="text-xs text-gray-400">ปัดศูนย์ควบคุมบนมือถือหรือแท็บเล็ต เลือกสะท้อนหน้าจอไปที่ทีวี แล้วกดปุ่ม "เต็มจอ"</p>
+                </div>
+            </div>
+            <button onclick="closeModal('tvModal')" class="w-full mt-5 py-2.5 rounded-full btn-gradient-orange text-white text-sm font-medium">ปิดหน้าต่าง</button>
+        </div>
+    </div>
+
+    <!-- Support Modal -->
+    <div id="supportModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-[#1b1b26] border border-white/15 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl">
+            <div class="text-4xl mb-2">🎉</div>
+            <h3 class="text-xl font-bold text-white mb-1">Happy New Year 2570</h3>
+            <p class="text-xs text-gray-300 mb-4 leading-relaxed">
+                เวอร์ชันนี้ปรับแต่งให้พร้อมนำไปเปลี่ยนโดเมนและเปิดใช้เองในกลุ่มเพื่อนหรือครอบครัวได้ทันทีครับ ดูแลสุขภาพ เดินทางปลอดภัย และสนุกกับการร้องเพลงนะครับ!
+            </p>
+            <button onclick="closeModal('supportModal')" class="w-full py-2.5 rounded-full btn-gradient-orange text-white text-sm font-medium">ตกลง ลุยเลย!</button>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // --- 1. Mock Karaoke Database (YouTube Video IDs) ---
+        const songDatabase = [
+            {
+                id: 'rZ9K5d5s1dU',
+                title: 'ใจสั่งมา - LOSO [Original Karaoke]',
+                artist: 'LOSO',
+                duration: '3:51',
+                genre: 'สตริงยุค 90',
+                introSkip: 18,
+                thumb: 'https://img.youtube.com/vi/rZ9K5d5s1dU/hqdefault.jpg'
+            },
+            {
+                id: 'eJ0q2q8_1dI',
+                title: 'แพ้ใจ - ใหม่ เจริญปุระ [Karaoke]',
+                artist: 'ใหม่ เจริญปุระ',
+                duration: '4:05',
+                genre: 'สตริงยุค 90',
+                introSkip: 15,
+                thumb: 'https://img.youtube.com/vi/eJ0q2q8_1dI/hqdefault.jpg'
+            },
+            {
+                id: '7sJ4Y7W0Y0Q',
+                title: 'อะไรก็ยอม - LOSO [Karaoke]',
+                artist: 'LOSO',
+                duration: '5:28',
+                genre: 'สตริงยุค 90',
+                introSkip: 20,
+                thumb: 'https://img.youtube.com/vi/7sJ4Y7W0Y0Q/hqdefault.jpg'
+            },
+            {
+                id: '2L3oR8kL2cQ',
+                title: 'แก้บน - ก้านตอง ทุ่งเงิน [Karaoke]',
+                artist: 'ก้านตอง ทุ่งเงิน',
+                duration: '4:15',
+                genre: 'ลูกทุ่ง',
+                introSkip: 14,
+                thumb: 'https://img.youtube.com/vi/2L3oR8kL2cQ/hqdefault.jpg'
+            },
+            {
+                id: '3pY5f9J4K2w',
+                title: 'จากฉันถึงเธอ - Cocktail [Karaoke]',
+                artist: 'Cocktail',
+                duration: '4:22',
+                genre: 'ปีใหม่',
+                introSkip: 12,
+                thumb: 'https://img.youtube.com/vi/3pY5f9J4K2w/hqdefault.jpg'
+            },
+            {
+                id: '8K4qW1tX9mN',
+                title: 'วณิพก - คาราบาว [Karaoke]',
+                artist: 'คาราบาว',
+                duration: '4:40',
+                genre: 'เพื่อชีวิต',
+                introSkip: 15,
+                thumb: 'https://img.youtube.com/vi/8K4qW1tX9mN/hqdefault.jpg'
+            }
+        ];
+
+        // --- 2. State Management ---
+        let queue = [];
+        let currentSong = null;
+        let skipIntroEnabled = true;
+        let ytPlayer = null;
+        let isPlayerReady = false;
+        let isMuted = false;
+        let filteredSongs = [...songDatabase];
+
+        // --- 3. Initialize YouTube IFrame API ---
+        const tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        const firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        function onYouTubeIframeAPIReady() {
+            ytPlayer = new YT.Player('player', {
+                height: '100%',
+                width: '100%',
+                videoId: '',
+                playerVars: {
+                    'autoplay': 1,
+                    'controls': 1,
+                    'rel': 0,
+                    'modestbranding': 1,
+                    'playsinline': 1,
+                    'origin': window.location.origin
+                },
+                events: {
+                    'onReady': onPlayerReady,
+                    'onStateChange': onPlayerStateChange,
+                    'onError': onPlayerError
+                }
+            });
+        }
+
+        function onPlayerError(event) {
+            const errOverlay = document.getElementById('videoErrorOverlay');
+            const ytLink = document.getElementById('openYoutubeLink');
+            if (currentSong && currentSong.id) {
+                ytLink.href = `https://www.youtube.com/watch?v=${currentSong.id}`;
+            }
+            errOverlay.classList.remove('hidden');
+            errOverlay.classList.add('flex');
+        }
+
+        function onPlayerReady(event) {
+            isPlayerReady = true;
+        }
+
+        function onPlayerStateChange(event) {
+            const icon = document.getElementById('playPauseIcon');
+            if (event.data === YT.PlayerState.PLAYING) {
+                icon.setAttribute('data-lucide', 'pause');
+                lucide.createIcons();
+            } else if (event.data === YT.PlayerState.PAUSED) {
+                icon.setAttribute('data-lucide', 'play');
+                lucide.createIcons();
+            } else if (event.data === YT.PlayerState.ENDED) {
+                skipNext();
+            }
+        }
+
+        // --- 4. Core Karaoke Functions ---
+        function loadAndPlay(song) {
+            currentSong = song;
+            document.getElementById('emptyStage').classList.add('hidden');
+            document.getElementById('videoErrorOverlay').classList.add('hidden');
+            document.getElementById('videoErrorOverlay').classList.remove('flex');
+            if (isPlayerReady && ytPlayer) {
+                const startSec = (skipIntroEnabled && song.introSkip) ? song.introSkip : 0;
+                ytPlayer.loadVideoById({ videoId: song.id, startSeconds: startSec });
+                if (startSec > 0) {
+                    showToast(`ตัดท่อนต้นให้อัตโนมัติ (เริ่มที่ ${startSec} วินาที)`);
+                }
+            }
+            updateUI();
+        }
+
+        function addToQueue(song, insertFirst = false) {
+            const singer = document.getElementById('singerNameInput').value.trim() || 'เจ้าบ้าน';
+            const queueItem = { ...song, singer, uid: Date.now() + Math.random() };
+
+            if (!currentSong) {
+                loadAndPlay(queueItem);
+                showToast(`กำลังเล่น: ${song.title}`);
+            } else {
+                if (insertFirst) {
+                    queue.unshift(queueItem);
+                    showToast(`แทรกคิวแล้ว: ${song.title}`);
+                } else {
+                    queue.push(queueItem);
+                    showToast(`จองแล้ว คิวที่ ${queue.length}: ${song.title}`);
+                }
+            }
+            updateUI();
+        }
+
+        function playNow(song) {
+            const singer = document.getElementById('singerNameInput').value.trim() || 'เจ้าบ้าน';
+            loadAndPlay({ ...song, singer, uid: Date.now() });
+        }
+
+        function skipNext() {
+            if (queue.length > 0) {
+                const next = queue.shift();
+                loadAndPlay(next);
+            } else {
+                currentSong = null;
+                if (isPlayerReady && ytPlayer) ytPlayer.stopVideo();
+                document.getElementById('emptyStage').classList.remove('hidden');
+                updateUI();
+            }
+        }
+
+        function restartSong() {
+            if (!currentSong || !isPlayerReady) return;
+            const startSec = (skipIntroEnabled && currentSong.introSkip) ? currentSong.introSkip : 0;
+            ytPlayer.seekTo(startSec, true);
+            ytPlayer.playVideo();
+        }
+
+        function togglePlayPause() {
+            if (!isPlayerReady || !currentSong) return;
+            const state = ytPlayer.getPlayerState();
+            if (state === YT.PlayerState.PLAYING) {
+                ytPlayer.pauseVideo();
+            } else {
+                ytPlayer.playVideo();
+            }
+        }
+
+        function seekRelative(seconds) {
+            if (!isPlayerReady || !currentSong) return;
+            const current = ytPlayer.getCurrentTime();
+            ytPlayer.seekTo(Math.max(0, current + seconds), true);
+        }
+
+        function setVolume(val) {
+            document.getElementById('volumeText').textContent = val;
+            if (isPlayerReady && ytPlayer) {
+                ytPlayer.setVolume(val);
+                if (val == 0) {
+                    isMuted = true;
+                    document.getElementById('volIcon').setAttribute('data-lucide', 'volume-x');
+                } else {
+                    isMuted = false;
+                    document.getElementById('volIcon').setAttribute('data-lucide', 'volume-2');
+                }
+                lucide.createIcons();
+            }
+        }
+
+        function toggleMute() {
+            if (!isPlayerReady || !ytPlayer) return;
+            if (isMuted) {
+                ytPlayer.unMute();
+                isMuted = false;
+                document.getElementById('volumeSlider').value = ytPlayer.getVolume();
+                document.getElementById('volIcon').setAttribute('data-lucide', 'volume-2');
+            } else {
+                ytPlayer.mute();
+                isMuted = true;
+                document.getElementById('volumeSlider').value = 0;
+                document.getElementById('volIcon').setAttribute('data-lucide', 'volume-x');
+            }
+            lucide.createIcons();
+        }
+
+        function toggleSkipIntro() {
+            skipIntroEnabled = !skipIntroEnabled;
+            const btn = document.getElementById('skipIntroBtn');
+            if (skipIntroEnabled) {
+                btn.className = "hidden lg:flex items-center gap-1.5 bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 px-3 py-1 rounded-full text-xs transition hover:bg-emerald-500/25";
+                btn.innerHTML = `<i data-lucide="scissors" class="w-3.5 h-3.5"></i><span>ตัดท่อนต้น: เปิด</span>`;
+                showToast("เปิดระบบตัดท่อนต้นอัตโนมัติแล้ว");
+            } else {
+                btn.className = "hidden lg:flex items-center gap-1.5 bg-white/5 border border-white/10 text-gray-400 px-3 py-1 rounded-full text-xs transition hover:bg-white/10";
+                btn.innerHTML = `<i data-lucide="scissors" class="w-3.5 h-3.5"></i><span>ตัดท่อนต้น: ปิด</span>`;
+                showToast("ปิดระบบตัดท่อนต้นแล้ว");
+            }
+            lucide.createIcons();
+        }
+
+        function removeFromQueue(idx) {
+            queue.splice(idx, 1);
+            updateUI();
+        }
+
+        function clearQueue() {
+            queue = [];
+            updateUI();
+            showToast("ล้างคิวทั้งหมดแล้ว");
+        }
+
+        function playSampleQueue() {
+            playNow(songDatabase[0]);
+            addToQueue(songDatabase[1]);
+        }
+
+        // --- 5. Search & YouTube URL Parser ---
+        function extractYouTubeId(url) {
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[2].length === 11) ? match[2] : null;
+        }
+
+        function handleSearch() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (!query) {
+                filteredSongs = [...songDatabase];
+                renderSongs();
+                return;
+            }
+            const ytId = extractYouTubeId(query);
+            if (ytId) {
+                const customSong = {
+                    id: ytId,
+                    title: `เพลงจาก YouTube (${ytId})`,
+                    artist: 'YouTube Link',
+                    duration: 'YouTube',
+                    genre: 'กำหนดเอง',
+                    introSkip: 0,
+                    thumb: `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`
+                };
+                addToQueue(customSong);
+                document.getElementById('searchInput').value = '';
+                return;
+            }
+            const qLower = query.toLowerCase();
+            filteredSongs = songDatabase.filter(s =>
+                s.title.toLowerCase().includes(qLower) ||
+                s.artist.toLowerCase().includes(qLower) ||
+                s.genre.toLowerCase().includes(qLower)
+            );
+            renderSongs();
+        }
+
+        function filterSongs(genre) {
+            if (genre === 'ทั้งหมด') {
+                filteredSongs = [...songDatabase];
+            } else {
+                filteredSongs = songDatabase.filter(s => s.genre === genre);
+            }
+            renderSongs();
+        }
+
+        // --- 6. UI Rendering ---
+        function renderSongs() {
+            const container = document.getElementById('songList');
+            document.getElementById('searchCount').textContent = `${filteredSongs.length} เพลง`;
+            if (filteredSongs.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-gray-500 text-sm">ไม่พบเพลงที่ค้นหา ลองวางลิงก์ YouTube โดยตรงได้เลยครับ</div>`;
+                return;
+            }
+            container.innerHTML = filteredSongs.map((song, idx) => `
+                <div class="bg-[#0f0e17] border border-white/10 rounded-2xl p-2.5 flex gap-3 hover:border-white/25 transition">
+                    <div class="relative w-24 h-16 rounded-xl overflow-hidden shrink-0 bg-black">
+                        <img src="${song.thumb}" onerror="this.src='https://placehold.co/160x100/1f2937/ffffff?text=Karaoke'" class="w-full h-full object-cover" alt="thumb">
+                        <span class="absolute bottom-1 right-1 bg-black/80 text-white text-[10px] px-1.5 py-0.5 rounded font-mono">${song.duration}</span>
+                    </div>
+                    <div class="flex-1 min-w-0 flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-xs sm:text-sm font-medium text-white truncate">${song.title}</h4>
+                            <p class="text-[11px] text-gray-400 truncate">${song.artist} · ${song.genre}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 mt-1.5">
+                            <button onclick='addToQueue(${JSON.stringify(song)})' class="flex-1 btn-gradient-orange text-white text-[11px] font-semibold py-1 rounded-lg hover:opacity-90 transition">+ จอง</button>
+                            <button onclick='addToQueue(${JSON.stringify(song)}, true)' class="px-2.5 bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/30 text-[11px] py-1 rounded-lg transition">แทรก</button>
+                            <button onclick='playNow(${JSON.stringify(song)})' class="px-2.5 bg-white/10 hover:bg-white/20 text-amber-300 text-[11px] py-1 rounded-lg transition">▶</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderQueue() {
+            const container = document.getElementById('queueList');
+            document.getElementById('queueBadge').textContent = queue.length;
+            if (queue.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-gray-500 text-xs">ยังไม่มีเพลงในคิว กดจองเพลงจากแท็บค้นหาได้เลย</div>`;
+                return;
+            }
+            container.innerHTML = queue.map((item, idx) => `
+                <div class="bg-[#0f0e17] border border-white/10 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-6 h-6 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                        <div class="min-w-0">
+                            <div class="text-xs font-medium text-white truncate">${item.title}</div>
+                            <div class="text-[10px] text-gray-400">ร้องโดย: <span class="text-amber-300">${item.singer}</span></div>
+                        </div>
+                    </div>
+                    <button onclick="removeFromQueue(${idx})" class="text-gray-500 hover:text-rose-400 p-1.5 transition">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function updateUI() {
+            renderQueue();
+            document.getElementById('tickerCurrent').textContent = currentSong ? `${currentSong.title} (${currentSong.singer})` : 'ยังไม่มีเพลงในคิว';
+            document.getElementById('tickerNext').textContent = queue.length > 0 ? queue[0].title : '-';
+            document.getElementById('tickerQueueCount').textContent = `+${queue.length} เพลง`;
+        }
+
+        // --- 7. Tabs & Modals ---
+        function switchTab(tabName) {
+            ['search', 'playlist', 'queue', 'effects'].forEach(t => {
+                document.getElementById(`content-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-${t}`);
+                btn.classList.remove('border-orange-500', 'text-orange-400');
+                btn.classList.add('border-transparent', 'text-gray-400');
+            });
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.add('border-orange-500', 'text-orange-400');
+            activeBtn.classList.remove('border-transparent', 'text-gray-400');
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+            const currentUrl = window.location.href;
+            if (id === 'inviteModal') {
+                document.getElementById('modalQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentUrl)}`;
+            }
+            if (id === 'tvModal') {
+                document.getElementById('tvUrlDisplay').textContent = window.location.hostname || 'your-domain.com';
+            }
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function copyInviteLink() {
+            const temp = document.createElement('textarea');
+            temp.value = window.location.href;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('คัดลอกลิงก์ห้องแล้ว!');
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+                document.exitFullscreen().catch(() => {});
+            }
+        }
+
+        // --- 8. Stickers & Tone.js Sound Effects ---
+        function sendSticker(emoji) {
+            const overlay = document.getElementById('stickerOverlay');
+            const el = document.createElement('div');
+            el.className = 'floating-sticker text-4xl sm:text-5xl';
+            el.textContent = emoji;
+            el.style.left = `${10 + Math.random() * 80}%`;
+            overlay.appendChild(el);
+            setTimeout(() => el.remove(), 3000);
+        }
+
+        async function playSfx(type) {
+            await Tone.start();
+            const now = Tone.now();
+            if (type === 'chime') {
+                const synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                synth.triggerAttackRelease(["C5", "E5", "G5", "C6"], "8n", now);
+            } else if (type === 'horn') {
+                const osc = new Tone.Oscillator(440, "sawtooth").toDestination();
+                osc.volume.value = -8;
+                osc.start(now).stop(now + 0.15);
+                osc.frequency.setValueAtTime(520, now + 0.18);
+                const osc2 = new Tone.Oscillator(520, "sawtooth").toDestination();
+                osc2.volume.value = -8;
+                osc2.start(now + 0.18).stop(now + 0.5);
+            } else if (type === 'drum') {
+                const membrane = new Tone.MembraneSynth().toDestination();
+                membrane.triggerAttackRelease("C2", "8n", now);
+                membrane.triggerAttackRelease("G1", "4n", now + 0.18);
+            } else if (type === 'applause') {
+                const noise = new Tone.NoiseSynth({
+                    noise: { type: "pink" },
+                    envelope: { attack: 0.05, decay: 0.6, sustain: 0.1 }
+                }).toDestination();
+                noise.volume.value = -10;
+                noise.triggerAttackRelease("2n", now);
+            }
+        }
+
+        // --- 9. Utilities ---
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2500);
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('clockDisplay').textContent = `${hh}:${mm} น.`;
+        }
+
+        const themes = ['', 'theme-neon', 'theme-cyber'];
+        const themeNames = ['ส้ม-ปาร์ตี้', 'นีออน-ม่วงชมพู', 'เขียวมิ้นต์-ไซเบอร์'];
+        let currentThemeIdx = 0;
+
+        function cycleTheme() {
+            currentThemeIdx = (currentThemeIdx + 1) % themes.length;
+            document.body.className = `app-height flex flex-col overflow-hidden select-none ${themes[currentThemeIdx]}`;
+            showToast(`เปลี่ยนธีมเป็น: ${themeNames[currentThemeIdx]}`);
+        }
+
+        // --- 10. Init on Load ---
+        window.onload = function () {
+            lucide.createIcons();
+            renderSongs();
+            updateUI();
+            updateClock();
+            setInterval(updateClock, 30000);
+        };
+    </script>
+</body>
+</html>

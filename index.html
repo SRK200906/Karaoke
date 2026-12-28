@@ -220,9 +220,9 @@
 
                 <!-- Floating Mini QR Code on Video (Desktop Only) -->
                 <div onclick="openModal('inviteModal')" class="hidden xl:flex flex-col items-center bg-white p-1.5 rounded-xl shadow-2xl absolute top-4 right-4 z-30 cursor-pointer hover:scale-105 transition">
-                    <img id="miniQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=https://longkaraoke.com" alt="QR" class="w-16 h-16 rounded">
+                    <img id="miniQrImg" src="" alt="QR" class="w-16 h-16 rounded">
                     <span class="text-[9px] font-bold text-gray-800 mt-1">Scan สั่งจากมือถือ</span>
-                    <span class="text-[9px] font-bold text-rose-600 font-mono">MLXG37</span>
+                    <span id="miniQrRoomCode" class="text-[9px] font-bold text-rose-600 font-mono">MLXG37</span>
                 </div>
             </div>
 
@@ -1193,6 +1193,18 @@
         window.onload = function () {
             lucide.createIcons();
             initFirebase();
+
+            // Update mini QR code to always point to the current website & room
+            const roomUrl = `${window.location.origin}${window.location.pathname}?room=${roomCode}`;
+            const miniQr = document.getElementById('miniQrImg');
+            if (miniQr) {
+                miniQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(roomUrl)}`;
+            }
+            const miniRoomText = document.getElementById('miniQrRoomCode');
+            if (miniRoomText) {
+                miniRoomText.textContent = roomCode;
+            }
+
             renderSongs();
             updateUI();
             updateClock();

@@ -602,9 +602,36 @@
                             spawnStickerLocal(data.emoji);
                         }
                     });
+
+                    // Sync YouTube API Key in real-time (so mobile doesn't need to re-enter it)
+                    roomRef.child('ytApiKey').on('value', (snap) => {
+                        const key = snap.val();
+                        if (key) {
+                            localStorage.setItem('yt_api_key', key);
+                        }
+                    });
+
+                    // Sync Remote Commands (only executed on Host/TV screen)
+                    if (!isRemoteMode) {
+                        roomRef.child('lastCommand').on('value', (snap) => {
+                            const cmd = snap.val();
+                            if (cmd && cmd.ts && (Date.now() - cmd.ts < 4000)) {
+                                if (cmd.type === 'togglePlay') togglePlayPause();
+                                if (cmd.type === 'skipNext') skipNext();
+                                if (cmd.type === 'restart') restartSong();
+                            }
+                        });
+                    }
                 }
             } catch (e) {
                 console.warn('Firebase init error:', e);
+            }
+        }
+
+        function sendRemoteCommand(type) {
+            if (roomRef) {
+                roomRef.child('lastCommand').set({ type, ts: Date.now() });
+                showToast('ส่งคำสั่งไปที่จอหลักแล้ว');
             }
         }
 
@@ -627,25 +654,27 @@
         let isPlayerReady = false;
         let isMuted = false;
         let filteredSongs = [];
+        const isRemoteMode = urlParams.get('mode') === 'remote';
 
         // --- 3. Initialize YouTube IFrame API ---
-        const tag = document.createElement('script');
-        tag.src = "https://www.youtube.com/iframe_api";
-        const firstScriptTag = document.getElementsByTagName('script')[0];
-        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+        if (!isRemoteMode) {
+            const tag = document.createElement('script');
+            tag.src = "https://www.youtube.com/iframe_api";
+            const firstScriptTag = document.getElementsByTagName('script')[0];
+            firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+        }
 
         function onYouTubeIframeAPIReady() {
+            if (isRemoteMode) return;
             ytPlayer = new YT.Player('player', {
                 height: '100%',
                 width: '100%',
-                videoId: '',
                 playerVars: {
-                    'autoplay': 1,
-                    'controls': 1,
-                    'rel': 0,
-                    'modestbranding': 1,
-                    'playsinline': 1,
-                    'origin': window.location.origin
+                    autoplay: 1,
+                    controls: 1,
+                    rel: 0,
+                    modestbranding: 1,
+                    origin: window.location.origin
                 },
                 events: {
                     'onReady': onPlayerReady,
@@ -880,12 +909,18 @@
                 return;
             }
             localStorage.setItem('yt_api_key', key);
+            if (roomRef) {
+                roomRef.child('ytApiKey').set(key);
+            }
             closeModal('apiModal');
-            showToast('บันทึก YouTube API Key เรียบร้อย! ค้นหาได้ทันที');
+            showToast('บันทึก YouTube API Key แล้ว (ซิงค์ไปที่มือถือให้อัตโนมัติ!)');
         }
 
         function clearApiKey() {
             localStorage.removeItem('yt_api_key');
+            if (roomRef) {
+                roomRef.child('ytApiKey').remove();
+            }
             document.getElementById('ytApiKeyInput').value = '';
             showToast('ล้าง API Key แล้ว');
         }
@@ -1102,10 +1137,10 @@
             const el = document.getElementById(id);
             el.classList.remove('hidden');
             el.classList.add('flex');
-            const currentUrl = window.location.href;
+            const remoteUrl = `${window.location.origin}${window.location.pathname}?room=${roomCode}&mode=remote`;
             if (id === 'inviteModal') {
-                document.getElementById('modalQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentUrl)}`;
-                document.getElementById('inviteDomainDisplay').textContent = currentUrl;
+                document.getElementById('modalQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(remoteUrl)}`;
+                document.getElementById('inviteDomainDisplay').textContent = remoteUrl;
             }
             if (id === 'tvModal') {
                 document.getElementById('tvUrlDisplay').textContent = window.location.hostname || 'your-domain.com';
@@ -1123,14 +1158,14 @@
         }
 
         function copyInviteLink() {
-            const url = window.location.href;
+            const url = `${window.location.origin}${window.location.pathname}?room=${roomCode}&mode=remote`;
             const temp = document.createElement('textarea');
             temp.value = url;
             document.body.appendChild(temp);
             temp.select();
             document.execCommand('copy');
             document.body.removeChild(temp);
-            showToast('คัดลอกลิงก์ชวนเพื่อนแล้ว!');
+            showToast('คัดลอกลิงก์รีโมทมือถือแล้ว!');
         }
 
         function toggleFullscreen() {
@@ -1194,11 +1229,40 @@
             lucide.createIcons();
             initFirebase();
 
-            // Update mini QR code to always point to the current website & room
-            const roomUrl = `${window.location.origin}${window.location.pathname}?room=${roomCode}`;
+            // Remote Mode: Hide video stage & show clean full-screen mobile remote
+            if (isRemoteMode) {
+                const mainStage = document.querySelector('main');
+                if (mainStage) {
+                    mainStage.innerHTML = `
+                        <div class="bg-panel border-b border-white/10 p-3 flex items-center justify-between gap-2 shrink-0">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="text-lg">📱</span>
+                                <div class="min-w-0">
+                                    <div class="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">โหมดรีโมทมือถือ</div>
+                                    <div id="remoteNowPlaying" class="text-xs font-medium text-white truncate">กำลังเชื่อมต่อกับจอหลัก...</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button onclick="sendRemoteCommand('restart')" title="ร้องใหม่" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition"><i data-lucide="rotate-ccw" class="w-4 h-4"></i></button>
+                                <button onclick="sendRemoteCommand('togglePlay')" title="เล่น/หยุด" class="w-9 h-9 rounded-full btn-gradient-orange flex items-center justify-center text-white shadow-md transition"><i data-lucide="play-pause" class="w-4 h-4"></i></button>
+                                <button onclick="sendRemoteCommand('skipNext')" title="ข้ามเพลง" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition"><i data-lucide="skip-forward" class="w-4 h-4"></i></button>
+                            </div>
+                        </div>
+                    `;
+                }
+                const aside = document.querySelector('aside');
+                if (aside) {
+                    aside.classList.remove('lg:w-[390px]', 'xl:w-[420px]', 'lg:border-l');
+                    aside.classList.add('w-full', 'flex-1');
+                }
+                lucide.createIcons();
+            }
+
+            // Update mini QR code to always point to the mobile remote mode
+            const remoteUrl = `${window.location.origin}${window.location.pathname}?room=${roomCode}&mode=remote`;
             const miniQr = document.getElementById('miniQrImg');
             if (miniQr) {
-                miniQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(roomUrl)}`;
+                miniQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(remoteUrl)}`;
             }
             const miniRoomText = document.getElementById('miniQrRoomCode');
             if (miniRoomText) {

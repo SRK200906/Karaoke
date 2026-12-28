@@ -12,6 +12,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Firebase Compat SDK for Realtime Room Sync -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
     <style>
         body {
             font-family: 'Kanit', 'Inter', sans-serif;
@@ -545,6 +548,74 @@
 
     <!-- JavaScript Application Logic -->
     <script>
+        // --- 0. Firebase Realtime Database Setup ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyAxGdK0_fVvYk3xs--A-x6zkBUdzpLkxk4",
+            authDomain: "rongpleng-feadc.firebaseapp.com",
+            databaseURL: "https://rongpleng-feadc-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "rongpleng-feadc",
+            storageBucket: "rongpleng-feadc.firebasestorage.app",
+            messagingSenderId: "438307287387",
+            appId: "1:438307287387:web:0a6fe7b4876b8b9f57aa7e",
+            measurementId: "G-CPHDG598Z7"
+        };
+
+        let db = null;
+        let roomRef = null;
+        const urlParams = new URLSearchParams(window.location.search);
+        let roomCode = (urlParams.get('room') || 'MLXG37').toUpperCase();
+
+        function initFirebase() {
+            try {
+                if (typeof firebase !== 'undefined') {
+                    firebase.initializeApp(firebaseConfig);
+                    db = firebase.database();
+                    roomRef = db.ref('rooms/' + roomCode);
+
+                    const badge = document.getElementById('roomCodeBadge');
+                    if (badge) badge.textContent = roomCode;
+
+                    // Sync Queue in real-time
+                    roomRef.child('queue').on('value', (snap) => {
+                        const val = snap.val();
+                        queue = val ? (Array.isArray(val) ? val : Object.values(val)) : [];
+                        updateUI();
+                    });
+
+                    // Sync Current Song in real-time
+                    roomRef.child('currentSong').on('value', (snap) => {
+                        const song = snap.val();
+                        if (song && (!currentSong || currentSong.uid !== song.uid)) {
+                            loadAndPlay(song, false);
+                        } else if (!song && currentSong) {
+                            currentSong = null;
+                            if (isPlayerReady && ytPlayer) ytPlayer.stopVideo();
+                            document.getElementById('emptyStage').classList.remove('hidden');
+                            updateUI();
+                        }
+                    });
+
+                    // Sync Floating Stickers in real-time
+                    roomRef.child('lastSticker').on('value', (snap) => {
+                        const data = snap.val();
+                        if (data && data.ts && (Date.now() - data.ts < 5000)) {
+                            spawnStickerLocal(data.emoji);
+                        }
+                    });
+                }
+            } catch (e) {
+                console.warn('Firebase init error:', e);
+            }
+        }
+
+        function syncQueueToFirebase() {
+            if (roomRef) roomRef.child('queue').set(queue);
+        }
+
+        function syncCurrentSongToFirebase(song) {
+            if (roomRef) roomRef.child('currentSong').set(song);
+        }
+
         // --- 1. Empty Default Database (Removed broken mock links) ---
         const songDatabase = [];
 
@@ -608,8 +679,9 @@
         }
 
         // --- 4. Core Karaoke Functions ---
-        function loadAndPlay(song) {
+        function loadAndPlay(song, shouldSync = true) {
             currentSong = song;
+            if (shouldSync) syncCurrentSongToFirebase(song);
             document.getElementById('emptyStage').classList.add('hidden');
             document.getElementById('videoErrorOverlay').classList.add('hidden');
             document.getElementById('videoErrorOverlay').classList.remove('flex');
@@ -628,7 +700,7 @@
             const queueItem = { ...song, singer, uid: Date.now() + Math.random() };
 
             if (!currentSong) {
-                loadAndPlay(queueItem);
+                loadAndPlay(queueItem, true);
                 showToast(`กำลังเล่น: ${song.title}`);
             } else {
                 if (insertFirst) {
@@ -638,21 +710,24 @@
                     queue.push(queueItem);
                     showToast(`จองแล้ว คิวที่ ${queue.length}: ${song.title}`);
                 }
+                syncQueueToFirebase();
             }
             updateUI();
         }
 
         function playNow(song) {
             const singer = document.getElementById('singerNameInput').value.trim() || 'เจ้าบ้าน';
-            loadAndPlay({ ...song, singer, uid: Date.now() });
+            loadAndPlay({ ...song, singer, uid: Date.now() }, true);
         }
 
         function skipNext() {
             if (queue.length > 0) {
                 const next = queue.shift();
-                loadAndPlay(next);
+                syncQueueToFirebase();
+                loadAndPlay(next, true);
             } else {
                 currentSong = null;
+                syncCurrentSongToFirebase(null);
                 if (isPlayerReady && ytPlayer) ytPlayer.stopVideo();
                 document.getElementById('emptyStage').classList.remove('hidden');
                 updateUI();
@@ -730,11 +805,13 @@
 
         function removeFromQueue(idx) {
             queue.splice(idx, 1);
+            syncQueueToFirebase();
             updateUI();
         }
 
         function clearQueue() {
             queue = [];
+            syncQueueToFirebase();
             updateUI();
             showToast("ล้างคิวทั้งหมดแล้ว");
         }
@@ -1065,7 +1142,7 @@
         }
 
         // --- 8. Stickers & Sound Effects ---
-        function sendSticker(emoji) {
+        function spawnStickerLocal(emoji) {
             const overlay = document.getElementById('stickerOverlay');
             if (!overlay) return;
             const el = document.createElement('div');
@@ -1076,65 +1153,11 @@
             setTimeout(() => el.remove(), 3000);
         }
 
-        let sfxVolume = 1;
-        function stopAllSfx() {
-            Tone.Transport.stop();
-            showToast('หยุดเสียงเอฟเฟกต์แล้ว');
-        }
-
-        async function playSfx(type) {
-            await Tone.start();
-            const now = Tone.now();
-            const volOffset = sfxVolume === 0 ? -60 : 20 * Math.log10(sfxVolume);
-            if (type === 'chime') {
-                const synth = new Tone.PolySynth(Tone.Synth).toDestination();
-                synth.volume.value = volOffset;
-                synth.triggerAttackRelease(["C5", "E5", "G5", "C6"], "8n", now);
-            } else if (type === 'tada') {
-                const synth = new Tone.PolySynth(Tone.Synth).toDestination();
-                synth.volume.value = volOffset;
-                synth.triggerAttackRelease(["C4", "E4", "G4"], "16n", now);
-                synth.triggerAttackRelease(["C5", "E5", "G5"], "4n", now + 0.15);
-            } else if (type === 'horn') {
-                const osc = new Tone.Oscillator(440, "sawtooth").toDestination();
-                osc.volume.value = -8 + volOffset;
-                osc.start(now).stop(now + 0.15);
-                const osc2 = new Tone.Oscillator(520, "sawtooth").toDestination();
-                osc2.volume.value = -8 + volOffset;
-                osc2.start(now + 0.18).stop(now + 0.5);
-            } else if (type === 'drum') {
-                const membrane = new Tone.MembraneSynth().toDestination();
-                membrane.volume.value = volOffset;
-                membrane.triggerAttackRelease("C2", "8n", now);
-                membrane.triggerAttackRelease("G1", "4n", now + 0.18);
-            } else if (type === 'fail') {
-                const synth = new Tone.Synth().toDestination();
-                synth.volume.value = volOffset;
-                synth.triggerAttackRelease("E3", "8n", now);
-                synth.triggerAttackRelease("Eb3", "8n", now + 0.2);
-                synth.triggerAttackRelease("D3", "4n", now + 0.4);
-            } else if (type === 'boom') {
-                const membrane = new Tone.MembraneSynth({ pitchDecay: 0.2, octaves: 4 }).toDestination();
-                membrane.volume.value = volOffset;
-                membrane.triggerAttackRelease("C1", "2n", now);
-            } else if (type === 'spring') {
-                const synth = new Tone.Synth().toDestination();
-                synth.volume.value = volOffset;
-                synth.triggerAttackRelease("C4", "8n", now);
-                synth.frequency.exponentialRampToValueAtTime(880, now + 0.25);
-            } else if (type === 'beep') {
-                const synth = new Tone.Synth().toDestination();
-                synth.volume.value = volOffset;
-                synth.triggerAttackRelease("A5", "32n", now);
-                synth.triggerAttackRelease("A5", "32n", now + 0.12);
-                synth.triggerAttackRelease("A5", "32n", now + 0.24);
-            } else if (type === 'applause') {
-                const noise = new Tone.NoiseSynth({
-                    noise: { type: "pink" },
-                    envelope: { attack: 0.05, decay: 0.6, sustain: 0.1 }
-                }).toDestination();
-                noise.volume.value = -10 + volOffset;
-                noise.triggerAttackRelease("2n", now);
+        function sendSticker(emoji) {
+            if (roomRef) {
+                roomRef.child('lastSticker').set({ emoji, ts: Date.now() });
+            } else {
+                spawnStickerLocal(emoji);
             }
         }
 
@@ -1169,6 +1192,7 @@
         // --- 10. Init on Load ---
         window.onload = function () {
             lucide.createIcons();
+            initFirebase();
             renderSongs();
             updateUI();
             updateClock();

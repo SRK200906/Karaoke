@@ -114,6 +114,68 @@
             opacity: 1;
             visibility: visible;
         }
+
+        /* Smooth Slide-Over Karaoke Panel */
+        #karaokePanel {
+            transform: translateX(100%);
+            opacity: 0;
+            visibility: hidden;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 0.35s ease,
+                        visibility 0.45s ease;
+        }
+        #karaokePanel.is-open {
+            transform: translateX(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Smooth Video Stage Fade & Scale */
+        #videoStage {
+            opacity: 0;
+            transform: scale(0.97);
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                        visibility 0.4s ease;
+        }
+        #videoStage.is-open {
+            opacity: 1;
+            transform: scale(1);
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        /* Smooth Modal Transitions */
+        .smooth-modal {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .smooth-modal.is-open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        .smooth-modal > div {
+            transform: scale(0.93) translateY(14px);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .smooth-modal.is-open > div {
+            transform: scale(1) translateY(0);
+        }
+
+        /* Smooth Tab Content Reveal */
+        @keyframes tabReveal {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-animate {
+            animation: tabReveal 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
         /* Floating Sticker Animation */
         @keyframes floatUp {
             0% { transform: translateY(0) scale(0.8); opacity: 1; }
@@ -263,7 +325,7 @@
     </main>
 
     <!-- Floating YouTube Karaoke Player Stage (Shown when a song is playing) -->
-    <div id="videoStage" class="hidden fixed inset-0 z-40 bg-[#080104]/95 backdrop-blur-md flex flex-col">
+    <div id="videoStage" class="fixed inset-0 z-40 bg-[#080104]/95 backdrop-blur-md flex flex-col">
         <div class="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-white/10 bg-black/40">
             <div class="flex items-center gap-3 min-w-0">
                 <span class="w-2 h-2 rounded-full bg-neonPink animate-pulse shrink-0"></span>
@@ -320,7 +382,7 @@
     </div>
 
     <!-- Karaoke Slide-Over Glass Panel (Search / Queue / Effects) -->
-    <div id="karaokePanel" class="hidden fixed inset-y-0 right-0 z-50 w-full max-w-md bg-[#0e0207]/95 backdrop-blur-2xl border-l border-white/15 shadow-2xl flex flex-col">
+    <div id="karaokePanel" class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-[#0e0207]/95 backdrop-blur-2xl border-l border-white/15 shadow-2xl flex flex-col">
         <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
             <div class="flex items-center gap-2">
                 <span class="text-sm font-display font-bold tracking-wider uppercase text-white">LONG <span class="text-neonPink">KARAOKE</span></span>
@@ -438,7 +500,7 @@
     </div>
 
     <!-- Invite QR Modal -->
-    <div id="inviteModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div id="inviteModal" class="smooth-modal fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
         <div class="relative w-full max-w-sm rounded-3xl border border-white/15 bg-[#12040a]/95 p-6 text-center shadow-2xl">
             <button onclick="closeModal('inviteModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-neonPink transition">
                 <i data-lucide="x" class="w-4 h-4"></i>
@@ -454,7 +516,7 @@
     </div>
 
     <!-- YouTube API Key Modal -->
-    <div id="apiModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div id="apiModal" class="smooth-modal fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
         <div class="relative w-full max-w-md rounded-3xl border border-white/15 bg-[#12040a]/95 p-6 shadow-2xl">
             <button onclick="closeModal('apiModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-neonPink transition">
                 <i data-lucide="x" class="w-4 h-4"></i>
@@ -561,8 +623,50 @@
 
         // --- Karaoke Panel & Tabs ---
         function openKaraokePanel(tab = 'search') {
-            document.getElementById('karaokePanel').classList.remove('hidden');
+            document.getElementById('karaokePanel').classList.add('is-open');
             switchKTab(tab);
+        }
+        function closeKaraokePanel() {
+            document.getElementById('karaokePanel').classList.remove('is-open');
+        }
+        function switchKTab(tab) {
+            ['search', 'queue', 'effects'].forEach(t => {
+                const content = document.getElementById(`kcontent-${t}`);
+                content.classList.add('hidden');
+                content.classList.remove('tab-animate');
+                const btn = document.getElementById(`ktab-${t}`);
+                btn.classList.remove('border-neonPink', 'text-neonPink');
+                btn.classList.add('border-transparent', 'text-white/60');
+            });
+            const activeContent = document.getElementById(`kcontent-${tab}`);
+            activeContent.classList.remove('hidden');
+            // Trigger smooth reveal animation on tab switch
+            void activeContent.offsetWidth;
+            activeContent.classList.add('tab-animate');
+            const active = document.getElementById(`ktab-${tab}`);
+            active.classList.add('border-neonPink', 'text-neonPink');
+            active.classList.remove('border-transparent', 'text-white/60');
+        }
+
+        // --- Playback & Queue ---
+        function loadAndPlay(song, shouldSync = true) {
+            currentSong = song;
+            if (shouldSync && roomRef) roomRef.child('currentSong').set(song);
+            if (!isRemoteMode) {
+                document.getElementById('videoStage').classList.add('is-open');
+                document.getElementById('videoErrorOverlay').classList.add('hidden');
+                document.getElementById('stageTitle').textContent = song.title;
+                document.getElementById('stageSinger').textContent = `ร้องโดย: ${song.singer || 'เจ้าบ้าน'}`;
+                if (isPlayerReady && ytPlayer) {
+                    const startSec = (skipIntroEnabled && song.introSkip) ? song.introSkip : 0;
+                    ytPlayer.loadVideoById({ videoId: song.id, startSeconds: startSec });
+                    if (startSec > 0) showToast(`ตัดท่อนต้นให้อัตโนมัติ (เริ่มที่ ${startSec} วิ)`);
+                }
+            }
+            updateUI();
+        }
+        function minimizeVideoStage() {
+            document.getElementById('videoStage').classList.remove('is-open');
         }
         function closeKaraokePanel() {
             document.getElementById('karaokePanel').classList.add('hidden');
@@ -627,7 +731,7 @@
                 currentSong = null;
                 if (roomRef) roomRef.child('currentSong').set(null);
                 if (isPlayerReady && ytPlayer) ytPlayer.stopVideo();
-                document.getElementById('videoStage').classList.add('hidden');
+                document.getElementById('videoStage').classList.remove('is-open');
                 updateUI();
             }
         }
@@ -813,8 +917,7 @@
         // --- Modal Controls ---
         function openModal(id) {
             const modal = document.getElementById(id);
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            modal.classList.add('is-open');
             if (id === 'inviteModal') {
                 const remoteUrl = `${window.location.origin}${window.location.pathname}?room=${roomCode}&mode=remote`;
                 document.getElementById('modalQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(remoteUrl)}`;
@@ -826,8 +929,7 @@
         }
         function closeModal(id) {
             const modal = document.getElementById(id);
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            modal.classList.remove('is-open');
         }
         function copyInviteLink() {
             const url = `${window.location.origin}${window.location.pathname}?room=${roomCode}&mode=remote`;

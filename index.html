@@ -668,42 +668,6 @@
         function minimizeVideoStage() {
             document.getElementById('videoStage').classList.remove('is-open');
         }
-        function closeKaraokePanel() {
-            document.getElementById('karaokePanel').classList.add('hidden');
-        }
-        function switchKTab(tab) {
-            ['search', 'queue', 'effects'].forEach(t => {
-                document.getElementById(`kcontent-${t}`).classList.add('hidden');
-                const btn = document.getElementById(`ktab-${t}`);
-                btn.classList.remove('border-neonPink', 'text-neonPink');
-                btn.classList.add('border-transparent', 'text-white/60');
-            });
-            document.getElementById(`kcontent-${tab}`).classList.remove('hidden');
-            const active = document.getElementById(`ktab-${tab}`);
-            active.classList.add('border-neonPink', 'text-neonPink');
-            active.classList.remove('border-transparent', 'text-white/60');
-        }
-
-        // --- Playback & Queue ---
-        function loadAndPlay(song, shouldSync = true) {
-            currentSong = song;
-            if (shouldSync && roomRef) roomRef.child('currentSong').set(song);
-            if (!isRemoteMode) {
-                document.getElementById('videoStage').classList.remove('hidden');
-                document.getElementById('videoErrorOverlay').classList.add('hidden');
-                document.getElementById('stageTitle').textContent = song.title;
-                document.getElementById('stageSinger').textContent = `ร้องโดย: ${song.singer || 'เจ้าบ้าน'}`;
-                if (isPlayerReady && ytPlayer) {
-                    const startSec = (skipIntroEnabled && song.introSkip) ? song.introSkip : 0;
-                    ytPlayer.loadVideoById({ videoId: song.id, startSeconds: startSec });
-                    if (startSec > 0) showToast(`ตัดท่อนต้นให้อัตโนมัติ (เริ่มที่ ${startSec} วิ)`);
-                }
-            }
-            updateUI();
-        }
-        function minimizeVideoStage() {
-            document.getElementById('videoStage').classList.add('hidden');
-        }
         function addToQueue(song, insertFirst = false) {
             const singer = document.getElementById('singerNameInput').value.trim() || 'เจ้าบ้าน';
             const item = { ...song, singer, uid: Date.now() + Math.random() };

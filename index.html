@@ -1,437 +1,434 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>N — Digital Experiences</title>
-    <!-- Tailwind CSS v3 CDN -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Long Karaoke 2570 - Red 3D Ball Edition</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Lucide Icons CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Tone.js for Sound Effects -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-    <!-- Firebase Compat SDK for Realtime Room Sync -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        display: ['Outfit', 'sans-serif'],
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
                     colors: {
                         crimsonBase: '#080104',
                         neonPink: '#ff1053',
                         glowRed: '#e6004c',
+                    },
+                    fontFamily: {
+                        display: ['Outfit', 'Kanit', 'sans-serif'],
+                        body: ['Plus Jakarta Sans', 'Kanit', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tone.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Firebase Compat SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
     <style>
-        :root {
-            --bg-base: #080104;
-            --accent-pink: #ff1053;
-            --accent-red: #e6004c;
-        }
-
         body {
-            background-color: var(--bg-base);
+            background-color: #080104;
             color: #ffffff;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Kanit', sans-serif;
             overflow-x: hidden;
+            margin: 0;
         }
-
-        /* Organic Radial Vignette Overlay */
-        .radial-vignette {
-            background: radial-gradient(
-                ellipse 68% 68% at 50% 50%,
-                transparent 22%,
-                rgba(8, 1, 4, 0.4) 50%,
-                rgba(8, 1, 4, 0.8) 75%,
-                rgba(8, 1, 4, 0.98) 100%
-            );
+        .bg-vignette {
+            background: radial-gradient(ellipse 68% 68% at 50% 50%, transparent 22%, rgba(8, 1, 4, 0.4) 50%, rgba(8, 1, 4, 0.8) 75%, rgba(8, 1, 4, 0.98) 100%);
         }
-
-        /* Top & Bottom Subtle Shadow Gradients */
-        .edge-shadows {
-            background:
-                linear-gradient(to bottom, rgba(8, 1, 4, 0.72) 0%, transparent 18%),
-                linear-gradient(to top, rgba(8, 1, 4, 0.85) 0%, transparent 22%);
-        }
-
-        /* Glass Pill Button */
         .glass-pill {
             background: rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
-
         .glass-pill:hover {
-            background: rgba(255, 16, 83, 0.14);
-            border-color: var(--accent-pink);
-            box-shadow: 0 0 24px rgba(255, 16, 83, 0.38), inset 0 0 12px rgba(255, 16, 83, 0.12);
-            transform: translateY(-1px);
+            border-color: #ff1053;
+            box-shadow: 0 0 20px rgba(255, 16, 83, 0.38);
+            background: rgba(255, 16, 83, 0.08);
         }
-
-        /* Active Nav Glowing Underline */
         .nav-active-bar {
-            box-shadow: 0 0 10px var(--accent-pink), 0 0 20px var(--accent-red);
+            position: relative;
+        }
+        .nav-active-bar::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #ff1053;
+            box-shadow: 0 0 10px #ff1053;
+            border-radius: 999px;
         }
 
-        /* Subtle Entrance Animations */
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        .animate-fade-up {
-            animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        .delay-100 { animation-delay: 0.1s; opacity: 0; }
-        .delay-200 { animation-delay: 0.22s; opacity: 0; }
-        .delay-300 { animation-delay: 0.34s; opacity: 0; }
-        .delay-400 { animation-delay: 0.46s; opacity: 0; }
-
-        /* Mobile Drawer Transition */
-        #mobileDrawer {
-            transition: opacity 0.35s ease, visibility 0.35s ease;
-        }
-        #mobileDrawer.open {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        /* Smooth Slide-Over Karaoke Panel */
+        /* Smooth Slide-Over Panel */
         #karaokePanel {
             transform: translateX(100%);
             opacity: 0;
-            visibility: hidden;
-            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-                        opacity 0.35s ease,
-                        visibility 0.45s ease;
+            pointer-events: none;
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
         }
         #karaokePanel.is-open {
             transform: translateX(0);
             opacity: 1;
-            visibility: visible;
+            pointer-events: auto;
         }
 
-        /* Smooth Video Stage Fade & Scale */
+        /* Smooth Video Stage */
         #videoStage {
             opacity: 0;
-            transform: scale(0.97);
-            visibility: hidden;
+            transform: scale(0.96);
             pointer-events: none;
-            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-                        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-                        visibility 0.4s ease;
+            transition: opacity 0.35s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
         }
         #videoStage.is-open {
             opacity: 1;
             transform: scale(1);
-            visibility: visible;
             pointer-events: auto;
         }
 
-        /* Smooth Modal Transitions */
+        /* Smooth Modals */
         .smooth-modal {
             opacity: 0;
-            visibility: hidden;
             pointer-events: none;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
+            transition: opacity 0.28s ease;
+        }
+        .smooth-modal > div {
+            transform: scale(0.94) translateY(8px);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .smooth-modal.is-open {
             opacity: 1;
-            visibility: visible;
             pointer-events: auto;
-        }
-        .smooth-modal > div {
-            transform: scale(0.93) translateY(14px);
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .smooth-modal.is-open > div {
             transform: scale(1) translateY(0);
         }
 
-        /* Smooth Tab Content Reveal */
-        @keyframes tabReveal {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        /* Floating Mini Player Bar */
+        #miniPlayerBar {
+            transform: translateY(120%);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
         }
-        .tab-animate {
-            animation: tabReveal 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        #miniPlayerBar.is-visible {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
         }
 
         /* Floating Sticker Animation */
         @keyframes floatUp {
-            0% { transform: translateY(0) scale(0.8); opacity: 1; }
-            50% { transform: translateY(-45vh) scale(1.25) rotate(8deg); opacity: 0.9; }
-            100% { transform: translateY(-88vh) scale(1) rotate(-8deg); opacity: 0; }
+            0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 1; }
+            50% { transform: translateY(-45vh) scale(1.25) rotate(12deg); opacity: 0.95; }
+            100% { transform: translateY(-85vh) scale(1) rotate(-10deg); opacity: 0; }
         }
         .floating-sticker {
-            position: fixed;
-            bottom: 80px;
+            position: absolute;
+            bottom: 10%;
             pointer-events: none;
             z-index: 60;
             animation: floatUp 3s ease-out forwards;
             filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6));
         }
-        /* Glass Panel Scrollbar */
+
+        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 5px; height: 5px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(255, 16, 83, 0.35); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ff1053; }
     </style>
 </head>
-<body class="relative min-h-screen flex flex-col justify-between selection:bg-neonPink selection:text-white">
+<body class="min-h-screen relative flex flex-col justify-between overflow-x-hidden">
 
-    <!-- Floating Stickers Layer -->
-    <div id="stickerOverlay" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
-
-    <!-- Background & Atmosphere Layer -->
-    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none bg-crimsonBase">
-        <!-- Morphing 3D Red Wavy Sphere Video -->
-        <video id="bgVideo" autoplay loop muted playsinline class="w-full h-full object-cover opacity-100 scale-105">
+    <!-- Background Atmosphere Layer -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none bg-[#080104]">
+        <video autoplay loop muted playsinline class="w-full h-full object-cover opacity-100">
             <source src="https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/bg-red-ball.mp4" type="video/mp4">
         </video>
-        <!-- Radial Vignette -->
-        <div class="absolute inset-0 radial-vignette"></div>
-        <!-- Top & Bottom Edge Shadows -->
-        <div class="absolute inset-0 edge-shadows"></div>
-        <!-- Particle Dust Canvas (65 Floating Illuminated Pink & White Motes) -->
+        <div class="absolute inset-0 bg-vignette"></div>
         <canvas id="particleCanvas" class="absolute inset-0 w-full h-full"></canvas>
     </div>
 
     <!-- Header / Top Navigation -->
-    <header class="relative z-30 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pt-6 sm:pt-8 pb-4 flex items-center justify-between">
-        <!-- Left: Stylized 'N' Brand Mark -->
-        <a href="#home" onclick="closeKaraokePanel()" class="w-11 h-11 rounded-xl border-2 border-white/90 bg-black/30 backdrop-blur-md flex items-center justify-center font-display font-black text-xl tracking-tight text-white hover:border-neonPink hover:shadow-[0_0_18px_rgba(255,16,83,0.45)] transition-all">
+    <header class="w-full px-5 sm:px-10 lg:px-14 py-5 flex items-center justify-between relative z-30">
+        <!-- Left: Stylized N mark -->
+        <button onclick="minimizeVideoStage(); closeKaraokePanel();" class="w-11 h-11 rounded-xl border-2 border-white/90 bg-black/30 backdrop-blur-md flex items-center justify-center font-display font-black text-xl text-white tracking-tighter hover:border-neonPink transition">
             N
-        </a>
+        </button>
 
-        <!-- Center: Horizontal Navigation Menu (Desktop) -->
-        <nav class="hidden lg:flex items-center gap-8 xl:gap-10">
-            <a href="#home" onclick="closeKaraokePanel()" class="relative text-xs font-bold tracking-[0.22em] text-white uppercase py-1">
-                HOME
-                <span class="nav-active-bar absolute left-0 right-0 -bottom-1.5 h-[2px] bg-neonPink rounded-full"></span>
-            </a>
-            <button onclick="openKaraokePanel('search')" class="text-xs font-semibold tracking-[0.22em] text-white/65 hover:text-white uppercase transition-colors">SEARCH</button>
-            <button onclick="openKaraokePanel('queue')" class="text-xs font-semibold tracking-[0.22em] text-white/65 hover:text-white uppercase transition-colors inline-flex items-center gap-1.5">
-                QUEUE <span id="navQueueBadge" class="bg-neonPink text-white text-[10px] px-1.5 py-0.2 rounded-full">0</span>
+        <!-- Center: Horizontal Navigation -->
+        <nav class="hidden md:flex items-center gap-7 lg:gap-9 text-[11px] font-bold tracking-[0.22em] text-white/80 uppercase">
+            <button onclick="minimizeVideoStage(); closeKaraokePanel();" class="nav-active-bar text-white transition">HOME</button>
+            <button onclick="openKaraokePanel('search')" class="hover:text-white transition">SEARCH</button>
+            <button onclick="openKaraokePanel('queue')" class="hover:text-white transition flex items-center gap-1.5">
+                QUEUE <span id="navQueueBadge" class="bg-neonPink text-white text-[9px] px-1.5 py-0.5 rounded-full">0</span>
             </button>
-            <button onclick="openKaraokePanel('effects')" class="text-xs font-semibold tracking-[0.22em] text-white/65 hover:text-white uppercase transition-colors">EFFECTS</button>
-            <button onclick="openModal('inviteModal')" class="text-xs font-semibold tracking-[0.22em] text-white/65 hover:text-white uppercase transition-colors">REMOTE QR</button>
-            <button onclick="openModal('apiModal')" class="text-xs font-semibold tracking-[0.22em] text-white/65 hover:text-white uppercase transition-colors">API KEY</button>
+            <button onclick="openKaraokePanel('effects')" class="hover:text-white transition">EFFECTS</button>
+            <button onclick="openModal('inviteModal')" class="hover:text-white transition">REMOTE QR</button>
+            <button onclick="openModal('apiModal')" class="hover:text-white transition">API KEY</button>
         </nav>
 
-        <!-- Right: CTA Button & Mobile Hamburger -->
-        <div class="flex items-center gap-2.5">
-            <button onclick="openKaraokePanel('search')" class="hidden sm:inline-flex glass-pill items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold tracking-[0.16em] text-white uppercase">
+        <!-- Right: CTA Pill -->
+        <div class="flex items-center gap-3">
+            <button onclick="openKaraokePanel('search')" class="hidden sm:inline-flex items-center gap-2 glass-pill rounded-full px-5 py-2.5 text-[11px] font-bold tracking-[0.15em] uppercase text-white">
                 <i data-lucide="mic" class="w-3.5 h-3.5 text-neonPink"></i>
                 <span>ร้องเพลงเลย</span>
             </button>
-            <button id="menuOpenBtn" aria-label="Open menu" class="lg:hidden w-11 h-11 rounded-xl border border-white/25 bg-black/30 backdrop-blur-md flex items-center justify-center text-white hover:border-neonPink transition">
+            <!-- Mobile Hamburger -->
+            <button onclick="openKaraokePanel('search')" class="md:hidden w-10 h-10 rounded-xl glass-pill flex items-center justify-center text-white">
                 <i data-lucide="menu" class="w-5 h-5"></i>
             </button>
         </div>
     </header>
 
-    <!-- Main Hero Content Grid (12-Column Layout) -->
-    <main class="relative z-20 flex-1 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-12 lg:py-0 flex items-center">
-        <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
-
+    <!-- Main Hero 12-Column Grid -->
+    <main class="flex-1 w-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14 flex items-center py-8 relative z-20">
+        <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
             <!-- Left Column (5 cols) -->
-            <div class="lg:col-span-5 flex flex-col items-start">
-                <span class="animate-fade-up text-xs sm:text-sm font-bold tracking-[0.3em] text-[#e6004c] uppercase mb-4">
+            <div class="lg:col-span-5 space-y-5">
+                <div class="text-xs sm:text-sm font-bold tracking-[0.3em] text-[#e6004c] uppercase">
                     HAPPY NEW YEAR 2570
-                </span>
-                <h1 class="animate-fade-up delay-100 font-display text-5xl sm:text-7xl lg:text-[74px] xl:text-[84px] font-black text-white leading-[0.95] tracking-tight uppercase mb-6 drop-shadow-[0_6px_32px_rgba(0,0,0,0.65)]">
-                    LONG<br><span class="text-neonPink">KARAOKE</span>
+                </div>
+                <h1 class="font-display text-5xl sm:text-7xl lg:text-[78px] font-black text-white leading-[0.95] uppercase tracking-tight">
+                    LONG<br><span class="text-neonPink drop-shadow-[0_0_28px_rgba(255,16,83,0.45)]">KARAOKE</span>
                 </h1>
-                <p class="animate-fade-up delay-200 text-sm sm:text-base text-white/75 leading-relaxed max-w-md mb-8">
+                <p class="text-white/75 text-sm sm:text-base max-w-md leading-relaxed">
                     ร้องคาราโอเกะฟรีจาก YouTube ครบจบในหน้าเดียว ไม่เด้งออกนอกเว็บ พร้อมรีโมทมือถือ QR, ตัดท่อนต้นอัตโนมัติ และเสียงเอฟเฟกต์จัดเต็ม
                 </p>
-                <div class="animate-fade-up delay-300 flex flex-wrap items-center gap-4">
-                    <button onclick="openKaraokePanel('search')" class="glass-pill inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-xs font-bold tracking-[0.18em] text-white uppercase group">
+                <div class="pt-2 flex flex-wrap items-center gap-3">
+                    <button onclick="openKaraokePanel('search')" class="glass-pill rounded-full px-7 py-3.5 text-xs font-bold tracking-[0.18em] uppercase text-white inline-flex items-center gap-2.5">
                         <span>START SINGING</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-neonPink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-neonPink"></i>
                     </button>
-                    <button onclick="openModal('inviteModal')" title="สแกน QR รีโมทมือถือ" class="glass-pill w-12 h-12 rounded-full flex items-center justify-center text-white/80 hover:text-white">
+                    <button onclick="openModal('inviteModal')" title="สแกน QR รีโมท" class="w-11 h-11 rounded-full glass-pill flex items-center justify-center text-white">
                         <i data-lucide="qr-code" class="w-4 h-4"></i>
                     </button>
                 </div>
             </div>
 
-            <!-- Center Spacer (3 cols) — Preserves visibility of the 3D red wavy ball -->
-            <div class="hidden lg:block lg:col-span-3 h-40"></div>
+            <!-- Center Spacer (3 cols): Clear view of 3D Red Ball -->
+            <div class="hidden lg:block lg:col-span-3"></div>
 
-            <!-- Right Column (4 cols) — Numbered Feature Card Stack -->
-            <div class="lg:col-span-4 animate-fade-up delay-400">
-                <div class="border-t border-white/15">
-                    <!-- 01 -->
-                    <button onclick="openModal('inviteModal')" class="w-full text-left group py-5 sm:py-6 border-b border-white/15 flex items-start gap-5 transition-colors hover:border-neonPink/70 cursor-pointer">
-                        <span class="font-display text-sm font-bold text-neonPink tracking-wider mt-0.5">01</span>
+            <!-- Right Column (4 cols): Numbered Feature Stack -->
+            <div class="lg:col-span-4 border-t lg:border-t-0 border-white/10 pt-5 lg:pt-0">
+                <button onclick="openModal('inviteModal')" class="w-full text-left py-4 border-b border-white/15 hover:border-neonPink transition group">
+                    <div class="flex items-start gap-4">
+                        <span class="font-display text-xs font-bold text-neonPink mt-1">01</span>
                         <div>
-                            <h3 class="font-display text-sm sm:text-base font-bold tracking-[0.14em] text-white uppercase group-hover:text-neonPink transition-colors">
-                                MOBILE REMOTE
-                            </h3>
-                            <p class="text-xs sm:text-sm text-white/65 mt-1 leading-relaxed">
-                                สแกน QR จากมือถือเพื่อจองเพลง แทรกคิว และคุมจอได้แบบ Real-time
-                            </p>
+                            <div class="font-display text-sm font-bold tracking-[0.15em] text-white uppercase group-hover:text-neonPink transition">MOBILE REMOTE</div>
+                            <div class="text-xs text-white/60 mt-1 leading-relaxed">สแกน QR จากมือถือเพื่อจองเพลง แทรกคิว และคุมจอได้แบบ Real-time</div>
                         </div>
-                    </button>
-                    <!-- 02 -->
-                    <button onclick="toggleSkipIntro()" class="w-full text-left group py-5 sm:py-6 border-b border-white/15 flex items-start gap-5 transition-colors hover:border-neonPink/70 cursor-pointer">
-                        <span class="font-display text-sm font-bold text-neonPink tracking-wider mt-0.5">02</span>
+                    </div>
+                </button>
+                <button onclick="toggleSkipIntro()" class="w-full text-left py-4 border-b border-white/15 hover:border-neonPink transition group">
+                    <div class="flex items-start gap-4">
+                        <span class="font-display text-xs font-bold text-neonPink mt-1">02</span>
                         <div>
-                            <h3 class="font-display text-sm sm:text-base font-bold tracking-[0.14em] text-white uppercase group-hover:text-neonPink transition-colors flex items-center gap-2">
-                                <span>AUTO SKIP INTRO</span>
-                                <span id="skipIntroStatus" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">ON</span>
-                            </h3>
-                            <p class="text-xs sm:text-sm text-white/65 mt-1 leading-relaxed">
-                                ตัดท่อนต้นของเพลงคาราโอเกะให้อัตโนมัติ ไม่ต้องรอนานกว่าจะได้ร้อง
-                            </p>
+                            <div class="font-display text-sm font-bold tracking-[0.15em] text-white uppercase flex items-center gap-2 group-hover:text-neonPink transition">
+                                AUTO SKIP INTRO
+                                <span id="heroSkipBadge" class="text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">ON</span>
+                            </div>
+                            <div class="text-xs text-white/60 mt-1 leading-relaxed">ตัดท่อนต้นของเพลงคาราโอเกะให้อัตโนมัติ ไม่ต้องรอนานกว่าจะได้ร้อง</div>
                         </div>
-                    </button>
-                    <!-- 03 -->
-                    <button onclick="openKaraokePanel('effects')" class="w-full text-left group py-5 sm:py-6 border-b border-white/15 flex items-start gap-5 transition-colors hover:border-neonPink/70 cursor-pointer">
-                        <span class="font-display text-sm font-bold text-neonPink tracking-wider mt-0.5">03</span>
+                    </div>
+                </button>
+                <button onclick="openKaraokePanel('effects')" class="w-full text-left py-4 hover:opacity-95 transition group">
+                    <div class="flex items-start gap-4">
+                        <span class="font-display text-xs font-bold text-neonPink mt-1">03</span>
                         <div>
-                            <h3 class="font-display text-sm sm:text-base font-bold tracking-[0.14em] text-white uppercase group-hover:text-neonPink transition-colors">
-                                SFX & STICKERS
-                            </h3>
-                            <p class="text-xs sm:text-sm text-white/65 mt-1 leading-relaxed">
-                                กดเสียงเอฟเฟกต์ปรบมือ แตร ตบมุก และส่งสติกเกอร์ลอยขึ้นจอทันที
-                            </p>
+                            <div class="font-display text-sm font-bold tracking-[0.15em] text-white uppercase group-hover:text-neonPink transition">SFX & STICKERS</div>
+                            <div class="text-xs text-white/60 mt-1 leading-relaxed">กดเสียงเอฟเฟกต์ปรบมือ แตร ตบมุก และส่งสติกเกอร์ลอยขึ้นจอทันที</div>
                         </div>
-                    </button>
-                </div>
+                    </div>
+                </button>
             </div>
-
         </div>
     </main>
 
-    <!-- Floating YouTube Karaoke Player Stage (Shown when a song is playing) -->
-    <div id="videoStage" class="fixed inset-0 z-40 bg-[#080104]/95 backdrop-blur-md flex flex-col">
-        <div class="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-white/10 bg-black/40">
-            <div class="flex items-center gap-3 min-w-0">
-                <span class="w-2 h-2 rounded-full bg-neonPink animate-pulse shrink-0"></span>
+    <!-- Footer -->
+    <footer class="w-full px-5 sm:px-10 lg:px-14 py-4 flex items-center justify-between text-[11px] font-bold tracking-[0.2em] text-white/40 uppercase relative z-20">
+        <span>© 2027 LONG KARAOKE</span>
+        <span class="font-mono text-white/60">ROOM: <span id="footerRoomCode" class="text-neonPink">MLXG37</span></span>
+    </footer>
+
+    <!-- Video Stage (Full-screen overlay when singing) -->
+    <div id="videoStage" class="fixed inset-0 bg-[#080104]/95 backdrop-blur-xl z-40 flex flex-col p-3 sm:p-5">
+        <!-- Top Stage Bar -->
+        <div class="flex items-center justify-between gap-2 pb-3 shrink-0">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <button onclick="minimizeVideoStage()" class="glass-pill rounded-full px-4 py-1.5 text-xs font-medium text-white flex items-center gap-1.5">
+                    <i data-lucide="chevron-down" class="w-4 h-4"></i> พับจอ
+                </button>
                 <div class="min-w-0">
-                    <div id="stageTitle" class="text-xs sm:text-sm font-bold text-white truncate">กำลังเล่น...</div>
-                    <div id="stageSinger" class="text-[10px] text-white/60 truncate">ร้องโดย: เจ้าบ้าน</div>
+                    <div id="stageSongTitle" class="text-sm font-bold text-white truncate">ยังไม่มีเพลง</div>
+                    <div id="stageSongSinger" class="text-[11px] text-white/50 truncate">-</div>
                 </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-                <button onclick="openKaraokePanel('search')" class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-white flex items-center gap-1.5">
-                    <i data-lucide="search" class="w-3.5 h-3.5 text-neonPink"></i>
-                    <span class="hidden sm:inline">ค้นหาเพลง</span>
+                <button onclick="openKaraokePanel('search')" class="glass-pill rounded-full px-3.5 py-1.5 text-xs font-medium text-white flex items-center gap-1.5">
+                    <i data-lucide="plus" class="w-3.5 h-3.5 text-neonPink"></i> เพิ่มเพลง
                 </button>
-                <button onclick="openKaraokePanel('effects')" class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-white flex items-center gap-1.5">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-neonPink"></i>
-                    <span class="hidden sm:inline">เอฟเฟกต์</span>
+                <button onclick="openKaraokePanel('queue')" class="glass-pill rounded-full px-3.5 py-1.5 text-xs font-medium text-white flex items-center gap-1.5">
+                    <i data-lucide="list-music" class="w-3.5 h-3.5"></i> คิว <span id="stageQueueCount" class="text-neonPink font-bold">0</span>
                 </button>
-                <button onclick="minimizeVideoStage()" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-neonPink transition">
-                    <i data-lucide="minimize-2" class="w-4 h-4"></i>
+                <button onclick="toggleFullscreen()" class="w-8 h-8 rounded-full glass-pill flex items-center justify-center text-white">
+                    <i data-lucide="maximize" class="w-3.5 h-3.5"></i>
                 </button>
             </div>
         </div>
-        <div class="flex-1 relative bg-black flex items-center justify-center overflow-hidden">
-            <div id="player" class="w-full h-full"></div>
-            <!-- Error Fallback -->
-            <div id="videoErrorOverlay" class="hidden absolute inset-0 bg-[#080104]/95 flex-col items-center justify-center p-6 text-center z-20">
-                <div class="text-4xl mb-2">⚠️</div>
-                <h3 class="text-base font-bold text-white mb-1">วิดีโอนี้ไม่สามารถเล่นในกรอบเว็บได้</h3>
-                <p class="text-xs text-white/60 mb-4 max-w-xs">เจ้าของเพลงปิดการฝัง (Embed) กรุณาเลือกเวอร์ชันอื่นหรือข้ามไปเพลงถัดไปครับ</p>
-                <button onclick="skipNext()" class="px-5 py-2 rounded-full bg-neonPink text-white text-xs font-bold">ข้ามไปเพลงถัดไป</button>
+
+        <!-- Stage Body: Video + Right QR/Action Sidebar -->
+        <div class="flex-1 flex flex-col lg:flex-row gap-4 min-h-0">
+            <!-- YouTube Video Container -->
+            <div class="flex-1 relative bg-black rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+                <div id="stickerOverlay" class="absolute inset-0 pointer-events-none overflow-hidden z-20"></div>
+                <div id="player" class="w-full h-full"></div>
+                <!-- Video Error Fallback -->
+                <div id="videoErrorOverlay" class="hidden absolute inset-0 bg-[#0e0308]/95 flex-col items-center justify-center p-4 text-center z-30">
+                    <div class="text-4xl mb-2">⚠️</div>
+                    <div class="text-base font-bold text-white mb-1">วิดีโอนี้ไม่สามารถเล่นในกรอบเว็บได้</div>
+                    <p class="text-xs text-white/60 mb-4 max-w-xs">เจ้าของเพลงปิดการเล่นแบบฝัง (Embed) กรุณาเลือกเวอร์ชันอื่นหรือกดข้ามเพลงครับ</p>
+                    <button onclick="skipNext()" class="bg-neonPink text-white text-xs font-bold px-5 py-2.5 rounded-full">ข้ามไปเพลงถัดไป</button>
+                </div>
+            </div>
+
+            <!-- Right Side Bar on Singing Stage: QR Remote + Quick Actions -->
+            <div class="hidden lg:flex w-60 shrink-0 bg-white/[0.04] border border-white/10 rounded-2xl p-4 flex-col justify-between">
+                <div class="text-center space-y-3">
+                    <div class="text-[10px] font-bold tracking-[0.2em] text-neonPink uppercase">SCAN TO ADD SONG</div>
+                    <div class="bg-white p-2.5 rounded-2xl inline-block shadow-lg">
+                        <img id="stageQrImg" src="" alt="QR Remote" class="w-36 h-36 rounded-lg">
+                    </div>
+                    <div class="text-xs text-white/70">ห้อง <span id="stageRoomCode" class="font-mono font-bold text-white">MLXG37</span></div>
+                </div>
+                <div class="space-y-2 pt-3 border-t border-white/10">
+                    <button onclick="openKaraokePanel('search')" class="w-full py-2.5 rounded-full bg-neonPink hover:bg-glowRed text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="search" class="w-3.5 h-3.5"></i> ค้นหา / เพิ่มเพลง
+                    </button>
+                    <button onclick="openKaraokePanel('effects')" class="w-full py-2.5 rounded-full glass-pill text-white text-xs font-medium flex items-center justify-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-neonPink"></i> เอฟเฟกต์ & สติกเกอร์
+                    </button>
+                </div>
             </div>
         </div>
-        <!-- Player Controls Bar -->
-        <div class="px-4 sm:px-6 py-3 bg-[#100309] border-t border-white/10 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-2">
-                <button onclick="togglePlayPause()" class="w-10 h-10 rounded-full bg-neonPink hover:bg-glowRed text-white flex items-center justify-center shadow-[0_0_16px_rgba(255,16,83,0.45)] transition">
-                    <i id="playPauseIcon" data-lucide="pause" class="w-4 h-4 fill-current"></i>
-                </button>
-                <button onclick="restartSong()" title="ร้องใหม่" class="w-9 h-9 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 flex items-center justify-center text-white transition">
-                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                </button>
-                <button onclick="skipNext()" title="ข้ามเพลง" class="w-9 h-9 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 flex items-center justify-center text-white transition">
-                    <i data-lucide="skip-forward" class="w-4 h-4"></i>
-                </button>
-            </div>
-            <div class="flex items-center gap-2">
-                <i data-lucide="volume-2" class="w-4 h-4 text-white/60"></i>
-                <input type="range" id="volumeSlider" min="0" max="100" value="100" oninput="setVolume(this.value)" class="w-20 sm:w-32 accent-neonPink h-1.5 bg-white/20 rounded-lg cursor-pointer">
-            </div>
-            <button onclick="toggleFullscreen()" title="เต็มจอ" class="w-9 h-9 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 flex items-center justify-center text-white transition">
-                <i data-lucide="maximize" class="w-4 h-4"></i>
+
+        <!-- Stage Bottom Controls -->
+        <div class="pt-3 flex items-center justify-center gap-3 shrink-0">
+            <button onclick="restartSong()" class="w-10 h-10 rounded-full glass-pill flex items-center justify-center text-white" title="ร้องใหม่">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            </button>
+            <button onclick="togglePlayPause()" class="w-12 h-12 rounded-full bg-neonPink hover:bg-glowRed shadow-[0_0_20px_rgba(255,16,83,0.45)] flex items-center justify-center text-white transition" title="เล่น/หยุด">
+                <i data-lucide="play" id="stagePlayIcon" class="w-5 h-5 fill-current"></i>
+            </button>
+            <button onclick="skipNext()" class="w-10 h-10 rounded-full glass-pill flex items-center justify-center text-white" title="ข้ามเพลง">
+                <i data-lucide="skip-forward" class="w-4 h-4"></i>
             </button>
         </div>
     </div>
 
-    <!-- Karaoke Slide-Over Glass Panel (Search / Queue / Effects) -->
-    <div id="karaokePanel" class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-[#0e0207]/95 backdrop-blur-2xl border-l border-white/15 shadow-2xl flex flex-col">
-        <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
-            <div class="flex items-center gap-2">
-                <span class="text-sm font-display font-bold tracking-wider uppercase text-white">LONG <span class="text-neonPink">KARAOKE</span></span>
-                <span id="roomCodeBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-white/80">MLXG37</span>
+    <!-- Floating Mini Player Bar (Shown when music is playing & stage is minimized) -->
+    <div id="miniPlayerBar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-lg bg-[#14050c]/90 backdrop-blur-xl border border-neonPink/40 rounded-full px-3.5 py-2 shadow-[0_8px_30px_rgba(0,0,0,0.7)] flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+            <button onclick="togglePlayPause()" class="w-8 h-8 rounded-full bg-neonPink flex items-center justify-center text-white shrink-0">
+                <i data-lucide="play" id="miniPlayIcon" class="w-3.5 h-3.5 fill-current"></i>
+            </button>
+            <div class="min-w-0">
+                <div id="miniSongTitle" class="text-xs font-bold text-white truncate">กำลังเล่น...</div>
+                <div class="text-[10px] text-white/50 truncate">แตะเพื่อกลับไปดูจอเพลง</div>
             </div>
-            <button onclick="closeKaraokePanel()" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-neonPink transition">
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="skipNext()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                <i data-lucide="skip-forward" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="openVideoStage()" class="bg-white/10 hover:bg-neonPink text-white text-[11px] font-bold px-3 py-1.5 rounded-full transition">
+                ดูจอเพลง
+            </button>
+        </div>
+    </div>
+
+    <!-- Right Slide-Over Karaoke Panel -->
+    <aside id="karaokePanel" class="fixed top-0 right-0 bottom-0 w-full max-w-[420px] bg-[#0d0207]/95 backdrop-blur-2xl border-l border-white/15 z-50 flex flex-col shadow-2xl">
+        <!-- Panel Header -->
+        <div class="px-4 py-3.5 border-b border-white/10 flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-2">
+                <i data-lucide="disc-3" class="w-4 h-4 text-neonPink"></i>
+                <span class="font-display font-bold text-sm tracking-wider uppercase text-white">KARAOKE CONTROL</span>
+            </div>
+            <button onclick="closeKaraokePanel()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
         </div>
-        <!-- Tabs -->
-        <div class="flex border-b border-white/10 px-3 pt-2 gap-1">
-            <button onclick="switchKTab('search')" id="ktab-search" class="flex-1 py-2.5 text-xs font-bold border-b-2 border-neonPink text-neonPink uppercase tracking-wider">ค้นหา</button>
-            <button onclick="switchKTab('queue')" id="ktab-queue" class="flex-1 py-2.5 text-xs font-bold border-b-2 border-transparent text-white/60 hover:text-white uppercase tracking-wider">คิว (<span id="queueBadge">0</span>)</button>
-            <button onclick="switchKTab('effects')" id="ktab-effects" class="flex-1 py-2.5 text-xs font-bold border-b-2 border-transparent text-white/60 hover:text-white uppercase tracking-wider">เอฟเฟกต์</button>
+
+        <!-- Remote Mode Banner (Shown on mobile remote) -->
+        <div id="remoteBanner" class="hidden bg-emerald-500/10 border-b border-emerald-500/20 px-4 py-2.5 flex items-center justify-between gap-2 shrink-0">
+            <div class="min-w-0">
+                <div class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">📱 โหมดรีโมทมือถือ</div>
+                <div id="remoteNowPlaying" class="text-xs text-white truncate">กำลังเชื่อมต่อจอหลัก...</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="sendRemoteCommand('togglePlay')" class="w-8 h-8 rounded-full bg-neonPink text-white flex items-center justify-center"><i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i></button>
+                <button onclick="sendRemoteCommand('skipNext')" class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center"><i data-lucide="skip-forward" class="w-3.5 h-3.5"></i></button>
+            </div>
         </div>
-        <!-- Content -->
+
+        <!-- Panel Tabs -->
+        <div class="flex border-b border-white/10 px-2 pt-2 gap-1 shrink-0">
+            <button onclick="switchKTab('search')" id="ktab-search" class="flex-1 py-2.5 text-xs font-bold border-b-2 border-neonPink text-neonPink transition">ค้นหา</button>
+            <button onclick="switchKTab('queue')" id="ktab-queue" class="flex-1 py-2.5 text-xs font-bold border-b-2 border-transparent text-white/50 hover:text-white transition">
+                คิว <span id="queueBadge" class="ml-1 bg-neonPink/20 text-neonPink px-1.5 py-0.5 rounded-full text-[10px]">0</span>
+            </button>
+            <button onclick="switchKTab('effects')" id="ktab-effects" class="flex-1 py-2.5 text-xs font-bold border-b-2 border-transparent text-white/50 hover:text-white transition">เอฟเฟกต์</button>
+        </div>
+
+        <!-- Panel Content -->
         <div class="flex-1 overflow-y-auto p-4 space-y-4">
-            <!-- Search Tab -->
-            <div id="kcontent-search" class="space-y-3">
+            <!-- SEARCH TAB -->
+            <div id="kcontent-search" class="space-y-4">
                 <div class="flex gap-2">
-                    <input type="text" id="searchInput" onkeydown="if(event.key==='Enter') handleSearch()" placeholder="พิมพ์ชื่อเพลง หรือวางลิงก์ YouTube..." class="flex-1 bg-white/5 border border-white/15 rounded-full px-4 py-2.5 text-sm text-white placeholder-white/40 focus:outline-none focus:border-neonPink">
-                    <button onclick="handleSearch()" class="px-5 py-2.5 rounded-full bg-neonPink hover:bg-glowRed text-white text-xs font-bold transition">ค้นหา</button>
+                    <input type="text" id="searchInput" onkeydown="if(event.key==='Enter') handleSearch()" placeholder="ชื่อเพลง หรือวางลิงก์ YouTube..." class="flex-1 bg-white/5 border border-white/15 rounded-full px-4 py-2.5 text-xs text-white placeholder-white/40 focus:outline-none focus:border-neonPink">
+                    <button onclick="handleSearch()" class="bg-neonPink hover:bg-glowRed text-white text-xs font-bold px-5 rounded-full shrink-0 transition">ค้นหา</button>
                 </div>
                 <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-3 py-2">
-                    <i data-lucide="mic" class="w-4 h-4 text-neonPink"></i>
+                    <i data-lucide="mic" class="w-3.5 h-3.5 text-neonPink"></i>
                     <input type="text" id="singerNameInput" value="เจ้าบ้าน" placeholder="ชื่อผู้ร้อง..." class="bg-transparent text-xs text-white focus:outline-none flex-1">
                 </div>
                 <div class="flex flex-wrap gap-1.5">
-                    <button onclick="filterSongs('คาราโอเกะ เพลงฮิต')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-neonPink/20 border border-white/10 text-[11px] text-white/80">🔥 เพลงฮิต</button>
-                    <button onclick="filterSongs('คาราโอเกะ สตริงยุค 90')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-neonPink/20 border border-white/10 text-[11px] text-white/80">สตริงยุค 90</button>
-                    <button onclick="filterSongs('คาราโอเกะ ลูกทุ่ง')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-neonPink/20 border border-white/10 text-[11px] text-white/80">ลูกทุ่ง</button>
-                    <button onclick="filterSongs('คาราโอเกะ เพื่อชีวิต')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-neonPink/20 border border-white/10 text-[11px] text-white/80">เพื่อชีวิต</button>
+                    <button onclick="filterSongs('คาราโอเกะ เพลงฮิต')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-neonPink/20 border border-white/10 text-[11px] text-white/80 transition">🔥 เพลงฮิต</button>
+                    <button onclick="filterSongs('คาราโอเกะ สตริงยุค 90')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-neonPink/20 border border-white/10 text-[11px] text-white/80 transition">สตริงยุค 90</button>
+                    <button onclick="filterSongs('คาราโอเกะ ลูกทุ่ง')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-neonPink/20 border border-white/10 text-[11px] text-white/80 transition">ลูกทุ่ง</button>
+                    <button onclick="filterSongs('คาราโอเกะ เพื่อชีวิต')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-neonPink/20 border border-white/10 text-[11px] text-white/80 transition">เพื่อชีวิต</button>
                 </div>
-                <div id="songList" class="space-y-2.5 pt-1">
-                    <div class="text-center py-8 text-xs text-white/50">พิมพ์ชื่อเพลงด้านบนเพื่อค้นหาจาก YouTube ได้เลยครับ</div>
+                <div id="songList" class="space-y-2.5">
+                    <div class="text-center py-8 text-xs text-white/40">พิมพ์ชื่อเพลงด้านบนเพื่อค้นหาจาก YouTube ได้เลยครับ</div>
                 </div>
             </div>
-            <!-- Queue Tab -->
-            <div id="kcontent-queue" class="hidden space-y-2.5">
+
+            <!-- QUEUE TAB -->
+            <div id="kcontent-queue" class="hidden space-y-3">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-white/80">คิวเพลงที่รอเล่น</span>
-                    <button onclick="clearQueue()" class="text-xs text-neonPink hover:underline">ล้างคิวทั้งหมด</button>
+                    <span class="text-xs font-bold text-white/80">รายการคิวเพลง</span>
+                    <button onclick="clearQueue()" class="text-[11px] text-neonPink hover:underline">ล้างคิว</button>
                 </div>
                 <div id="queueList" class="space-y-2"></div>
             </div>
-            <!-- Effects Tab -->
+
+            <!-- EFFECTS TAB -->
             <div id="kcontent-effects" class="hidden space-y-5">
                 <div>
-                    <div class="text-xs font-bold text-white/80 mb-2">ส่งสติกเกอร์ลอยขึ้นจอ</div>
+                    <div class="text-xs font-bold text-white/80 mb-2">ส่งสติกเกอร์ขึ้นจอ</div>
                     <div class="grid grid-cols-6 gap-1.5">
                         <button onclick="sendSticker('❤️')" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xl active:scale-90 transition">❤️</button>
                         <button onclick="sendSticker('👍')" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xl active:scale-90 transition">👍</button>
@@ -450,97 +447,56 @@
                 <div>
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xs font-bold text-white/80">เสียงเอฟเฟกต์</span>
-                        <button onclick="stopAllSfx()" class="text-[10px] px-2.5 py-1 rounded-full border border-white/15 text-white/70 hover:text-white">■ หยุดทุกเสียง</button>
+                        <button onclick="stopAllSfx()" class="text-[10px] bg-white/10 px-2.5 py-1 rounded-full text-white/80">■ หยุด</button>
                     </div>
                     <div class="grid grid-cols-3 gap-2">
-                        <button onclick="playSfx('applause')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs flex flex-col items-center gap-1"><span class="text-lg">👏</span>ปรบมือ</button>
-                        <button onclick="playSfx('horn')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs flex flex-col items-center gap-1"><span class="text-lg">📣</span>แตร</button>
-                        <button onclick="playSfx('drum')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs flex flex-col items-center gap-1"><span class="text-lg">🥁</span>ตบมุก</button>
-                        <button onclick="playSfx('fail')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs flex flex-col items-center gap-1"><span class="text-lg">😢</span>แป่ว</button>
-                        <button onclick="playSfx('boom')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs flex flex-col items-center gap-1"><span class="text-lg">💥</span>ตู้ม</button>
-                        <button onclick="playSfx('chime')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs flex flex-col items-center gap-1"><span class="text-lg">🔔</span>ติ๊งต่อง</button>
-                        <button onclick="playSfx('spring')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs flex flex-col items-center gap-1"><span class="text-lg">🌀</span>ดึ๋ง</button>
-                        <button onclick="playSfx('tada')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs flex flex-col items-center gap-1"><span class="text-lg">🎵</span>แต่นแต๊น</button>
-                        <button onclick="playSfx('beep')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs flex flex-col items-center gap-1"><span class="text-lg">⏱️</span>ติ๊ดๆๆ</button>
+                        <button onclick="playSfx('applause')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs text-white flex flex-col items-center gap-1"><span>👏</span>ปรบมือ</button>
+                        <button onclick="playSfx('horn')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs text-white flex flex-col items-center gap-1"><span>📣</span>แตร</button>
+                        <button onclick="playSfx('drum')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs text-white flex flex-col items-center gap-1"><span>🥁</span>ตบมุก</button>
+                        <button onclick="playSfx('fail')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs text-white flex flex-col items-center gap-1"><span>😢</span>แป่ว</button>
+                        <button onclick="playSfx('boom')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs text-white flex flex-col items-center gap-1"><span>💥</span>ตู้ม</button>
+                        <button onclick="playSfx('tada')" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs text-white flex flex-col items-center gap-1"><span>🎵</span>แต่นแต๊น</button>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    </aside>
 
-    <!-- Subtle Bottom Controls Bar -->
-    <footer class="relative z-20 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pb-6 pt-4 flex items-center justify-between text-[11px] tracking-[0.2em] text-white/45 uppercase">
-        <span>© 2027 N STUDIO</span>
-        <button onclick="toggleVideoPlay()" class="inline-flex items-center gap-2 hover:text-white transition-colors">
-            <i id="videoStateIcon" data-lucide="pause" class="w-3.5 h-3.5 text-neonPink"></i>
-            <span id="videoStateText">MOTION ON</span>
-        </button>
-    </footer>
-
-    <!-- Full-Screen Blurred Mobile Navigation Drawer -->
-    <div id="mobileDrawer" class="fixed inset-0 z-50 bg-[#080104]/92 backdrop-blur-xl opacity-0 invisible flex flex-col justify-between p-8">
-        <div class="flex items-center justify-between">
-            <div class="w-11 h-11 rounded-xl border-2 border-white/90 bg-black/40 flex items-center justify-center font-display font-black text-xl">
-                N
+    <!-- Invite / QR Modal -->
+    <div id="inviteModal" class="smooth-modal fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-[#14050c] border border-white/15 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl">
+            <h3 class="font-display text-xl font-bold text-white mb-1">REMOTE QR</h3>
+            <p class="text-xs text-white/60 mb-4">สแกนจากมือถือเพื่อเชื่อมต่อห้อง <span id="modalRoomCode" class="font-mono font-bold text-neonPink">MLXG37</span></p>
+            <div class="bg-white p-3 rounded-2xl inline-block mb-4">
+                <img id="modalQrImg" src="" alt="QR Code" class="w-40 h-40">
             </div>
-            <button id="menuCloseBtn" aria-label="Close menu" class="w-11 h-11 rounded-xl border border-white/25 flex items-center justify-center text-white hover:border-neonPink transition">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-        </div>
-        <nav class="flex flex-col items-center gap-6 my-auto">
-            <button onclick="closeDrawer(); openKaraokePanel('search')" class="font-display text-3xl font-bold tracking-[0.18em] text-neonPink uppercase">SEARCH</button>
-            <button onclick="closeDrawer(); openKaraokePanel('queue')" class="font-display text-3xl font-bold tracking-[0.18em] text-white/80 hover:text-white uppercase transition">QUEUE</button>
-            <button onclick="closeDrawer(); openKaraokePanel('effects')" class="font-display text-3xl font-bold tracking-[0.18em] text-white/80 hover:text-white uppercase transition">EFFECTS</button>
-            <button onclick="closeDrawer(); openModal('inviteModal')" class="font-display text-3xl font-bold tracking-[0.18em] text-white/80 hover:text-white uppercase transition">REMOTE QR</button>
-            <button onclick="closeDrawer(); openModal('apiModal')" class="font-display text-3xl font-bold tracking-[0.18em] text-white/80 hover:text-white uppercase transition">API KEY</button>
-        </nav>
-        <button onclick="closeDrawer(); openKaraokePanel('search');" class="glass-pill w-full py-4 rounded-full text-xs font-bold tracking-[0.2em] text-white uppercase">
-            START SINGING
-        </button>
-    </div>
-
-    <!-- Invite QR Modal -->
-    <div id="inviteModal" class="smooth-modal fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="relative w-full max-w-sm rounded-3xl border border-white/15 bg-[#12040a]/95 p-6 text-center shadow-2xl">
-            <button onclick="closeModal('inviteModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-neonPink transition">
-                <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
-            <h3 class="font-display text-xl font-bold text-white uppercase mb-1">Remote QR</h3>
-            <p class="text-xs text-white/60 mb-3">สแกนจากมือถือเพื่อจองเพลงและควบคุมจอใหญ่</p>
-            <div class="bg-white p-3 rounded-2xl inline-block mb-3">
-                <img id="modalQrImg" src="" alt="QR" class="w-40 h-40">
-            </div>
-            <p id="inviteDomainDisplay" class="text-[10px] font-mono text-neonPink bg-black/40 rounded-xl py-1.5 px-2 mb-3 break-all"></p>
-            <button onclick="copyInviteLink()" class="w-full py-2.5 rounded-full bg-neonPink hover:bg-glowRed text-white text-xs font-bold uppercase tracking-wider transition">คัดลอกลิงก์รีโมท</button>
-        </div>
-    </div>
-
-    <!-- YouTube API Key Modal -->
-    <div id="apiModal" class="smooth-modal fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="relative w-full max-w-md rounded-3xl border border-white/15 bg-[#12040a]/95 p-6 shadow-2xl">
-            <button onclick="closeModal('apiModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-neonPink transition">
-                <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
-            <h3 class="font-display text-lg font-bold text-white uppercase mb-1">YouTube API Key</h3>
-            <p class="text-xs text-white/60 mb-4">ใส่ Key ฟรีจาก Google Cloud เพื่อค้นหาตรงจาก YouTube (ซิงค์ไปที่มือถือให้อัตโนมัติ)</p>
-            <input type="text" id="ytApiKeyInput" placeholder="วาง AIzaSy... ที่นี่" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white font-mono placeholder-white/40 focus:outline-none focus:border-neonPink mb-4">
             <div class="flex gap-2">
-                <button onclick="clearApiKey()" class="py-2.5 px-4 rounded-full border border-white/20 text-white/70 text-xs hover:bg-white/10 transition">ล้างค่า</button>
-                <button onclick="saveApiKey()" class="flex-1 py-2.5 rounded-full bg-neonPink hover:bg-glowRed text-white text-xs font-bold uppercase transition">บันทึก API Key</button>
+                <button onclick="copyInviteLink()" class="flex-1 py-2.5 rounded-full glass-pill text-white text-xs font-bold">คัดลอกลิงก์</button>
+                <button onclick="closeModal('inviteModal')" class="flex-1 py-2.5 rounded-full bg-neonPink text-white text-xs font-bold">ปิด</button>
             </div>
         </div>
     </div>
 
-    <!-- Custom Toast Message -->
-    <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full border border-neonPink/50 bg-[#14030b]/95 text-xs font-medium text-white shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300">
-        Message sent successfully!
+    <!-- API Key Modal -->
+    <div id="apiModal" class="smooth-modal fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-[#14050c] border border-white/15 rounded-3xl max-w-md w-full p-6 shadow-2xl">
+            <h3 class="font-display text-lg font-bold text-white mb-1">YOUTUBE API KEY</h3>
+            <p class="text-xs text-white/60 mb-3">ใส่ Key ฟรีจาก Google Cloud เพื่อให้ค้นหาเพลงได้เร็วและซิงค์ไปที่มือถืออัตโนมัติครับ</p>
+            <input type="text" id="ytApiKeyInput" placeholder="วาง AIzaSy... ที่นี่" class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono mb-4 focus:outline-none focus:border-neonPink">
+            <div class="flex gap-2">
+                <button onclick="closeModal('apiModal')" class="px-4 py-2.5 rounded-full glass-pill text-white text-xs font-bold">ปิด</button>
+                <button onclick="saveApiKey()" class="flex-1 py-2.5 rounded-full bg-neonPink text-white text-xs font-bold">บันทึก & ซิงค์</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 bg-[#1a0710] border border-neonPink/50 text-white px-4 py-2 rounded-full text-xs shadow-2xl z-[60] opacity-0 pointer-events-none transition-all duration-300">
+        <span id="toastMsg">OK</span>
     </div>
 
     <script>
-        // Initialize Lucide Icons
-        lucide.createIcons();
-
-        // --- Firebase Realtime Database ---
+        // --- 1. Firebase Config ---
         const firebaseConfig = {
             apiKey: "AIzaSyAxGdK0_fVvYk3xs--A-x6zkBUdzpLkxk4",
             authDomain: "rongpleng-feadc.firebaseapp.com",
@@ -552,177 +508,206 @@
             measurementId: "G-CPHDG598Z7"
         };
 
-        let db = null, roomRef = null;
         const urlParams = new URLSearchParams(window.location.search);
         const roomCode = (urlParams.get('room') || 'MLXG37').toUpperCase();
         const isRemoteMode = urlParams.get('mode') === 'remote';
-
+        let db = null, roomRef = null;
         let queue = [], currentSong = null, filteredSongs = [];
-        let skipIntroEnabled = true, ytPlayer = null, isPlayerReady = false;
-        let activeSfxNodes = [];
+        let ytPlayer = null, isPlayerReady = false, skipIntroEnabled = true;
 
         function initFirebase() {
             try {
-                if (typeof firebase !== 'undefined') {
-                    firebase.initializeApp(firebaseConfig);
-                    db = firebase.database();
-                    roomRef = db.ref('rooms/' + roomCode);
-                    const badge = document.getElementById('roomCodeBadge');
-                    if (badge) badge.textContent = roomCode;
+                if (typeof firebase === 'undefined') return;
+                firebase.initializeApp(firebaseConfig);
+                db = firebase.database();
+                roomRef = db.ref('rooms/' + roomCode);
 
-                    roomRef.child('queue').on('value', (snap) => {
-                        const val = snap.val();
-                        queue = val ? (Array.isArray(val) ? val : Object.values(val)) : [];
-                        updateUI();
-                    });
-                    roomRef.child('currentSong').on('value', (snap) => {
-                        const song = snap.val();
-                        if (song && (!currentSong || currentSong.uid !== song.uid)) {
-                            loadAndPlay(song, false);
+                roomRef.child('queue').on('value', (snap) => {
+                    const val = snap.val();
+                    queue = val ? (Array.isArray(val) ? val : Object.values(val)) : [];
+                    updateUI();
+                });
+
+                roomRef.child('currentSong').on('value', (snap) => {
+                    const song = snap.val();
+                    if (song && (!currentSong || currentSong.uid !== song.uid)) {
+                        // Do not auto-cover hero on initial load
+                        loadAndPlay(song, false, false);
+                    }
+                });
+
+                roomRef.child('ytApiKey').on('value', (snap) => {
+                    const key = snap.val();
+                    if (key) localStorage.setItem('yt_api_key', key);
+                });
+
+                roomRef.child('lastSticker').on('value', (snap) => {
+                    const data = snap.val();
+                    if (data && data.ts && (Date.now() - data.ts < 5000)) {
+                        spawnStickerLocal(data.emoji);
+                    }
+                });
+
+                if (!isRemoteMode) {
+                    roomRef.child('lastCommand').on('value', (snap) => {
+                        const cmd = snap.val();
+                        if (cmd && cmd.ts && (Date.now() - cmd.ts < 4000)) {
+                            if (cmd.type === 'togglePlay') togglePlayPause();
+                            if (cmd.type === 'skipNext') skipNext();
                         }
-                    });
-                    roomRef.child('lastSticker').on('value', (snap) => {
-                        const data = snap.val();
-                        if (data && data.ts && (Date.now() - data.ts < 5000)) {
-                            spawnStickerLocal(data.emoji);
-                        }
-                    });
-                    roomRef.child('ytApiKey').on('value', (snap) => {
-                        if (snap.val()) localStorage.setItem('yt_api_key', snap.val());
                     });
                 }
-            } catch (e) { console.warn('Firebase error:', e); }
+            } catch (e) {
+                console.warn('Firebase error:', e);
+            }
         }
 
-        // --- YouTube IFrame API ---
+        // --- 2. YouTube IFrame API ---
         if (!isRemoteMode) {
             const tag = document.createElement('script');
             tag.src = "https://www.youtube.com/iframe_api";
             document.head.appendChild(tag);
         }
+
         function onYouTubeIframeAPIReady() {
             if (isRemoteMode) return;
             ytPlayer = new YT.Player('player', {
-                height: '100%', width: '100%',
+                height: '100%',
+                width: '100%',
                 playerVars: { autoplay: 1, controls: 1, rel: 0, modestbranding: 1, origin: window.location.origin },
                 events: {
                     onReady: () => { isPlayerReady = true; },
-                    onStateChange: (e) => {
-                        const icon = document.getElementById('playPauseIcon');
-                        if (e.data === YT.PlayerState.PLAYING) { icon?.setAttribute('data-lucide', 'pause'); lucide.createIcons(); }
-                        if (e.data === YT.PlayerState.PAUSED) { icon?.setAttribute('data-lucide', 'play'); lucide.createIcons(); }
-                        if (e.data === YT.PlayerState.ENDED) skipNext();
-                    },
                     onError: () => {
                         const err = document.getElementById('videoErrorOverlay');
-                        err?.classList.remove('hidden'); err?.classList.add('flex');
+                        if (err) { err.classList.remove('hidden'); err.classList.add('flex'); }
+                    },
+                    onStateChange: (e) => {
+                        const isPlaying = (e.data === YT.PlayerState.PLAYING);
+                        const iconName = isPlaying ? 'pause' : 'play';
+                        document.getElementById('stagePlayIcon')?.setAttribute('data-lucide', iconName);
+                        document.getElementById('miniPlayIcon')?.setAttribute('data-lucide', iconName);
+                        if (e.data === YT.PlayerState.ENDED) skipNext();
+                        if (typeof lucide !== 'undefined') lucide.createIcons();
                     }
                 }
             });
         }
 
-        // --- Karaoke Panel & Tabs ---
+        // --- 3. Panel, Stage & Modal Controls (Unified .is-open) ---
         function openKaraokePanel(tab = 'search') {
-            document.getElementById('karaokePanel').classList.add('is-open');
+            document.getElementById('karaokePanel')?.classList.add('is-open');
             switchKTab(tab);
         }
         function closeKaraokePanel() {
-            document.getElementById('karaokePanel').classList.remove('is-open');
+            document.getElementById('karaokePanel')?.classList.remove('is-open');
         }
         function switchKTab(tab) {
             ['search', 'queue', 'effects'].forEach(t => {
-                const content = document.getElementById(`kcontent-${t}`);
-                content.classList.add('hidden');
-                content.classList.remove('tab-animate');
+                document.getElementById(`kcontent-${t}`)?.classList.add('hidden');
                 const btn = document.getElementById(`ktab-${t}`);
-                btn.classList.remove('border-neonPink', 'text-neonPink');
-                btn.classList.add('border-transparent', 'text-white/60');
+                if (btn) {
+                    btn.classList.remove('border-neonPink', 'text-neonPink');
+                    btn.classList.add('border-transparent', 'text-white/50');
+                }
             });
-            const activeContent = document.getElementById(`kcontent-${tab}`);
-            activeContent.classList.remove('hidden');
-            // Trigger smooth reveal animation on tab switch
-            void activeContent.offsetWidth;
-            activeContent.classList.add('tab-animate');
+            document.getElementById(`kcontent-${tab}`)?.classList.remove('hidden');
             const active = document.getElementById(`ktab-${tab}`);
-            active.classList.add('border-neonPink', 'text-neonPink');
-            active.classList.remove('border-transparent', 'text-white/60');
+            if (active) {
+                active.classList.add('border-neonPink', 'text-neonPink');
+                active.classList.remove('border-transparent', 'text-white/50');
+            }
+        }
+        function openVideoStage() {
+            document.getElementById('videoStage')?.classList.add('is-open');
+            document.getElementById('miniPlayerBar')?.classList.remove('is-visible');
+        }
+        function minimizeVideoStage() {
+            document.getElementById('videoStage')?.classList.remove('is-open');
+            if (currentSong) {
+                document.getElementById('miniPlayerBar')?.classList.add('is-visible');
+            }
+        }
+        function openModal(id) {
+            document.getElementById(id)?.classList.add('is-open');
+            const remoteUrl = `${window.location.origin}${window.location.pathname}?room=${roomCode}&mode=remote`;
+            if (id === 'inviteModal') {
+                document.getElementById('modalQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(remoteUrl)}`;
+                document.getElementById('modalRoomCode').textContent = roomCode;
+            }
+            if (id === 'apiModal') {
+                document.getElementById('ytApiKeyInput').value = localStorage.getItem('yt_api_key') || '';
+            }
+        }
+        function closeModal(id) {
+            document.getElementById(id)?.classList.remove('is-open');
         }
 
-        // --- Playback & Queue ---
-        function loadAndPlay(song, shouldSync = true) {
+        // --- 4. Core Karaoke Functions ---
+        function loadAndPlay(song, shouldSync = true, autoOpen = true) {
             currentSong = song;
             if (shouldSync && roomRef) roomRef.child('currentSong').set(song);
+            const err = document.getElementById('videoErrorOverlay');
+            if (err) { err.classList.add('hidden'); err.classList.remove('flex'); }
+
+            document.getElementById('stageSongTitle').textContent = song.title;
+            document.getElementById('stageSongSinger').textContent = `ร้องโดย: ${song.singer || 'เจ้าบ้าน'}`;
+            document.getElementById('miniSongTitle').textContent = song.title;
+
             if (!isRemoteMode) {
-                document.getElementById('videoStage').classList.add('is-open');
-                document.getElementById('videoErrorOverlay').classList.add('hidden');
-                document.getElementById('stageTitle').textContent = song.title;
-                document.getElementById('stageSinger').textContent = `ร้องโดย: ${song.singer || 'เจ้าบ้าน'}`;
+                if (autoOpen) openVideoStage();
+                else document.getElementById('miniPlayerBar')?.classList.add('is-visible');
+
                 if (isPlayerReady && ytPlayer) {
                     const startSec = (skipIntroEnabled && song.introSkip) ? song.introSkip : 0;
                     ytPlayer.loadVideoById({ videoId: song.id, startSeconds: startSec });
-                    if (startSec > 0) showToast(`ตัดท่อนต้นให้อัตโนมัติ (เริ่มที่ ${startSec} วิ)`);
                 }
             }
             updateUI();
         }
-        function minimizeVideoStage() {
-            document.getElementById('videoStage').classList.remove('is-open');
+
+        function playNow(song) {
+            const singer = document.getElementById('singerNameInput')?.value.trim() || 'เจ้าบ้าน';
+            loadAndPlay({ ...song, singer, uid: Date.now() }, true, true);
         }
+
         function addToQueue(song, insertFirst = false) {
-            const singer = document.getElementById('singerNameInput').value.trim() || 'เจ้าบ้าน';
+            const singer = document.getElementById('singerNameInput')?.value.trim() || 'เจ้าบ้าน';
             const item = { ...song, singer, uid: Date.now() + Math.random() };
             if (!currentSong) {
-                loadAndPlay(item, true);
-                showToast(`กำลังเล่น: ${song.title}`);
+                loadAndPlay(item, true, true);
             } else {
-                if (insertFirst) queue.unshift(item); else queue.push(item);
+                if (insertFirst) queue.unshift(item);
+                else queue.push(item);
                 if (roomRef) roomRef.child('queue').set(queue);
-                showToast(insertFirst ? `แทรกคิวแล้ว: ${song.title}` : `จองแล้ว คิวที่ ${queue.length}`);
+                showToast(`จองแล้ว: ${song.title}`);
             }
             updateUI();
         }
-        function playNow(song) {
-            const singer = document.getElementById('singerNameInput').value.trim() || 'เจ้าบ้าน';
-            loadAndPlay({ ...song, singer, uid: Date.now() }, true);
-            closeKaraokePanel();
-        }
+
         function skipNext() {
             if (queue.length > 0) {
                 const next = queue.shift();
                 if (roomRef) roomRef.child('queue').set(queue);
-                loadAndPlay(next, true);
+                loadAndPlay(next, true, true);
             } else {
                 currentSong = null;
                 if (roomRef) roomRef.child('currentSong').set(null);
                 if (isPlayerReady && ytPlayer) ytPlayer.stopVideo();
-                document.getElementById('videoStage').classList.remove('is-open');
+                minimizeVideoStage();
+                document.getElementById('miniPlayerBar')?.classList.remove('is-visible');
                 updateUI();
             }
         }
-        function restartSong() {
-            if (!currentSong || !isPlayerReady) return;
-            ytPlayer.seekTo((skipIntroEnabled && currentSong.introSkip) ? currentSong.introSkip : 0, true);
-            ytPlayer.playVideo();
-        }
+
         function togglePlayPause() {
             if (!isPlayerReady || !currentSong) return;
-            if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) ytPlayer.pauseVideo(); else ytPlayer.playVideo();
+            if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) ytPlayer.pauseVideo();
+            else ytPlayer.playVideo();
         }
-        function setVolume(val) { if (isPlayerReady && ytPlayer) ytPlayer.setVolume(val); }
-        function toggleFullscreen() {
-            if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
-            else document.exitFullscreen().catch(() => {});
-        }
-        function toggleSkipIntro() {
-            skipIntroEnabled = !skipIntroEnabled;
-            const el = document.getElementById('skipIntroStatus');
-            if (el) {
-                el.textContent = skipIntroEnabled ? 'ON' : 'OFF';
-                el.className = skipIntroEnabled
-                    ? 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                    : 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-white/50 border border-white/20';
-            }
-            showToast(skipIntroEnabled ? 'เปิดตัดท่อนต้นอัตโนมัติ' : 'ปิดตัดท่อนต้นแล้ว');
+        function restartSong() {
+            if (!isPlayerReady || !currentSong) return;
+            ytPlayer.seekTo((skipIntroEnabled && currentSong.introSkip) ? currentSong.introSkip : 0, true);
+            ytPlayer.playVideo();
         }
         function removeFromQueue(idx) {
             queue.splice(idx, 1);
@@ -733,107 +718,137 @@
             queue = [];
             if (roomRef) roomRef.child('queue').set([]);
             updateUI();
-            showToast('ล้างคิวแล้ว');
         }
-        function updateUI() {
-            document.getElementById('queueBadge').textContent = queue.length;
-            const navBadge = document.getElementById('navQueueBadge');
-            if (navBadge) navBadge.textContent = queue.length;
-            const list = document.getElementById('queueList');
-            if (!list) return;
-            list.innerHTML = queue.length === 0
-                ? `<div class="text-center py-8 text-xs text-white/40">ยังไม่มีเพลงในคิว</div>`
-                : queue.map((item, i) => `
-                    <div class="bg-white/5 border border-white/10 rounded-xl p-2.5 flex items-center justify-between gap-2">
-                        <div class="min-w-0 flex items-center gap-2.5">
-                            <span class="w-6 h-6 rounded-full bg-neonPink/20 text-neonPink text-xs font-bold flex items-center justify-center shrink-0">${i + 1}</span>
-                            <div class="min-w-0">
-                                <div class="text-xs font-medium text-white truncate">${item.title}</div>
-                                <div class="text-[10px] text-white/50">ร้องโดย: ${item.singer}</div>
-                            </div>
-                        </div>
-                        <button onclick="removeFromQueue(${i})" class="text-white/40 hover:text-neonPink p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-                    </div>
-                `).join('');
-            lucide.createIcons();
+        function toggleSkipIntro() {
+            skipIntroEnabled = !skipIntroEnabled;
+            const b = document.getElementById('heroSkipBadge');
+            if (b) {
+                b.textContent = skipIntroEnabled ? 'ON' : 'OFF';
+                b.className = skipIntroEnabled
+                    ? 'text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                    : 'text-[9px] px-2 py-0.5 rounded-full bg-white/10 text-white/50';
+            }
+            showToast(skipIntroEnabled ? 'เปิดตัดท่อนต้นแล้ว' : 'ปิดตัดท่อนต้นแล้ว');
+        }
+        function sendRemoteCommand(type) {
+            if (roomRef) roomRef.child('lastCommand').set({ type, ts: Date.now() });
         }
 
-        // --- Search (YouTube Data API v3 + Link Paste) ---
+        // --- 5. Search ---
         function handleSearch() {
             const val = document.getElementById('searchInput').value.trim();
-            if (!val) return showToast('กรุณาพิมพ์ชื่อเพลงหรือวางลิงก์ YouTube');
+            if (!val) return;
             const idMatch = val.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
             if (idMatch) {
-                playNow({ id: idMatch[1], title: 'เพลงจากลิงก์ YouTube', artist: 'YouTube', introSkip: 15 });
+                playNow({
+                    id: idMatch[1],
+                    title: 'เพลงจากลิงก์ YouTube',
+                    artist: 'YouTube',
+                    thumb: `https://img.youtube.com/vi/${idMatch[1]}/hqdefault.jpg`,
+                    introSkip: 15
+                });
                 return;
             }
             searchYouTubeInApp(val);
         }
-        function filterSongs(kw) {
-            document.getElementById('searchInput').value = kw;
-            searchYouTubeInApp(kw);
+        function filterSongs(keyword) {
+            document.getElementById('searchInput').value = keyword;
+            searchYouTubeInApp(keyword);
         }
         async function searchYouTubeInApp(query) {
             const container = document.getElementById('songList');
-            const searchQuery = query.includes('คาราโอเกะ') ? query : `${query} คาราโอเกะ`;
-            container.innerHTML = `<div class="text-center py-6 text-xs text-white/50">กำลังค้นหา...</div>`;
+            const q = query.includes('คาราโอเกะ') ? query : `${query} คาราโอเกะ`;
+            container.innerHTML = `<div class="text-center py-8 text-xs text-white/50">กำลังค้นหา...</div>`;
+
+            let results = [];
             const apiKey = localStorage.getItem('yt_api_key');
-            if (!apiKey) {
-                container.innerHTML = `
-                    <div class="bg-white/5 border border-neonPink/40 rounded-2xl p-4 text-center space-y-2.5">
-                        <div class="text-xs text-white/80">กรุณาใส่ <b>YouTube API Key</b> (ฟรี) เพื่อค้นหาเพลงจริงในเว็บครับ</div>
-                        <button onclick="openModal('apiModal')" class="px-4 py-2 rounded-full bg-neonPink text-white text-xs font-bold">ตั้งค่า API Key</button>
-                    </div>`;
-                return;
+            if (apiKey) {
+                try {
+                    const res = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=12&q=${encodeURIComponent(q)}&key=${encodeURIComponent(apiKey)}`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        results = (data.items || []).filter(i => i.id?.videoId).map(i => ({
+                            id: i.id.videoId,
+                            title: i.snippet.title,
+                            artist: i.snippet.channelTitle || 'YouTube',
+                            thumb: i.snippet.thumbnails?.medium?.url || `https://img.youtube.com/vi/${i.id.videoId}/hqdefault.jpg`,
+                            introSkip: 15
+                        }));
+                    }
+                } catch (e) {}
             }
-            try {
-                const res = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=12&q=${encodeURIComponent(searchQuery)}&key=${encodeURIComponent(apiKey)}`);
-                const data = await res.json();
-                filteredSongs = (data.items || []).filter(i => i.id?.videoId).map(i => ({
-                    id: i.id.videoId,
-                    title: i.snippet.title,
-                    artist: i.snippet.channelTitle || 'YouTube',
-                    thumb: i.snippet.thumbnails?.medium?.url || `https://img.youtube.com/vi/${i.id.videoId}/hqdefault.jpg`,
-                    introSkip: 15
-                }));
-                container.innerHTML = filteredSongs.map((s, idx) => `
-                    <div class="bg-white/5 border border-white/10 rounded-2xl p-2 flex gap-2.5 items-center hover:border-neonPink/50 transition">
-                        <img src="${s.thumb}" class="w-20 h-14 rounded-xl object-cover shrink-0 cursor-pointer" onclick="playNow(filteredSongs[${idx}])">
+
+            if (results.length > 0) {
+                filteredSongs = results;
+                container.innerHTML = results.map((s, idx) => `
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-2 flex gap-2.5 items-center hover:border-neonPink/40 transition">
+                        <img src="${s.thumb}" class="w-20 h-14 rounded-lg object-cover shrink-0 cursor-pointer" onclick="playNow(filteredSongs[${idx}])">
                         <div class="flex-1 min-w-0">
-                            <div class="text-xs font-semibold text-white line-clamp-2 leading-snug mb-1">${s.title}</div>
-                            <div class="flex gap-1.5">
-                                <button onclick="addToQueue(filteredSongs[${idx}])" class="px-2.5 py-1 rounded-full bg-neonPink text-white text-[10px] font-bold">+ จอง</button>
-                                <button onclick="addToQueue(filteredSongs[${idx}], true)" class="px-2 py-1 rounded-full bg-white/10 text-white text-[10px]">แทรกคิว</button>
-                                <button onclick="playNow(filteredSongs[${idx}])" class="px-2 py-1 rounded-full border border-white/20 text-white text-[10px]">เล่นเลย</button>
+                            <div class="text-xs font-semibold text-white line-clamp-2 leading-snug">${s.title}</div>
+                            <div class="flex gap-1.5 mt-1.5">
+                                <button onclick="addToQueue(filteredSongs[${idx}])" class="bg-neonPink text-white text-[10px] font-bold px-2.5 py-1 rounded-full">+ จอง</button>
+                                <button onclick="playNow(filteredSongs[${idx}])" class="bg-white/10 text-white text-[10px] px-2.5 py-1 rounded-full">เล่นเลย</button>
                             </div>
                         </div>
-                    </div>`).join('');
-            } catch (e) {
-                container.innerHTML = `<div class="text-center py-6 text-xs text-neonPink">ค้นหาไม่สำเร็จ กรุณาตรวจสอบ API Key</div>`;
+                    </div>
+                `).join('');
+            } else {
+                container.innerHTML = `
+                    <div class="bg-white/5 border border-neonPink/30 rounded-xl p-4 text-center space-y-2">
+                        <div class="text-xs text-white/70">กรุณาใส่ YouTube API Key เพื่อค้นหาเพลงครับ</div>
+                        <button onclick="openModal('apiModal')" class="bg-neonPink text-white text-xs font-bold px-4 py-1.5 rounded-full">ตั้งค่า API Key</button>
+                    </div>
+                `;
             }
         }
+
         function saveApiKey() {
             const key = document.getElementById('ytApiKeyInput').value.trim();
-            if (!key) return showToast('กรุณากรอก API Key');
+            if (!key) return;
             localStorage.setItem('yt_api_key', key);
             if (roomRef) roomRef.child('ytApiKey').set(key);
             closeModal('apiModal');
-            showToast('บันทึก API Key และซิงค์แล้ว!');
-        }
-        function clearApiKey() {
-            localStorage.removeItem('yt_api_key');
-            if (roomRef) roomRef.child('ytApiKey').remove();
-            document.getElementById('ytApiKeyInput').value = '';
-            showToast('ล้าง API Key แล้ว');
+            showToast('บันทึก & ซิงค์ API Key แล้ว');
         }
 
-        // --- Stickers & SFX (Tone.js) ---
+        // --- 6. UI Update, Stickers & SFX ---
+        function updateUI() {
+            document.getElementById('queueBadge').textContent = queue.length;
+            const navB = document.getElementById('navQueueBadge');
+            if (navB) navB.textContent = queue.length;
+            const stageQ = document.getElementById('stageQueueCount');
+            if (stageQ) stageQ.textContent = queue.length;
+            const remoteNow = document.getElementById('remoteNowPlaying');
+            if (remoteNow) remoteNow.textContent = currentSong ? currentSong.title : 'ยังไม่มีเพลงกำลังเล่น';
+
+            const list = document.getElementById('queueList');
+            if (!list) return;
+            if (queue.length === 0) {
+                list.innerHTML = `<div class="text-center py-8 text-xs text-white/40">ยังไม่มีเพลงในคิว</div>`;
+                return;
+            }
+            list.innerHTML = queue.map((item, idx) => `
+                <div class="bg-white/5 border border-white/10 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-6 h-6 rounded-full bg-neonPink/20 text-neonPink text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                        <div class="min-w-0">
+                            <div class="text-xs font-medium text-white truncate">${item.title}</div>
+                            <div class="text-[10px] text-white/50">ร้องโดย: ${item.singer || 'เจ้าบ้าน'}</div>
+                        </div>
+                    </div>
+                    <button onclick="removeFromQueue(${idx})" class="text-white/40 hover:text-neonPink p-1 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                </div>
+            `).join('');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
         function spawnStickerLocal(emoji) {
             const overlay = document.getElementById('stickerOverlay');
+            if (!overlay) return;
             const el = document.createElement('div');
             el.className = 'floating-sticker text-4xl sm:text-5xl';
             el.textContent = emoji;
-            el.style.left = `${10 + Math.random() * 80}%`;
+            el.style.left = `${12 + Math.random() * 76}%`;
             overlay.appendChild(el);
             setTimeout(() => el.remove(), 3000);
         }
@@ -841,157 +856,121 @@
             if (roomRef) roomRef.child('lastSticker').set({ emoji, ts: Date.now() });
             else spawnStickerLocal(emoji);
         }
+
+        let activeSfx = [];
         function stopAllSfx() {
-            activeSfxNodes.forEach(n => { try { n.dispose(); } catch (e) {} });
-            activeSfxNodes = [];
-            showToast('หยุดเสียงทั้งหมดแล้ว');
+            activeSfx.forEach(n => { try { n.dispose(); } catch (e) {} });
+            activeSfx = [];
         }
         async function playSfx(type) {
             if (typeof Tone === 'undefined') return;
-            await Tone.start();
-            const synth = new Tone.PolySynth(Tone.Synth).toDestination();
-            activeSfxNodes.push(synth);
-            if (type === 'horn') synth.triggerAttackRelease(['C4', 'E4', 'G4'], '0.35s');
-            else if (type === 'chime') { synth.triggerAttackRelease('E6', '0.2s', Tone.now()); synth.triggerAttackRelease('C6', '0.35s', Tone.now() + 0.2); }
-            else if (type === 'tada') synth.triggerAttackRelease(['C4', 'E4', 'G4', 'C5'], '0.5s');
-            else if (type === 'fail') { synth.triggerAttackRelease('G3', '0.2s', Tone.now()); synth.triggerAttackRelease('F#3', '0.2s', Tone.now() + 0.22); synth.triggerAttackRelease('F3', '0.45s', Tone.now() + 0.44); }
-            else if (type === 'beep') { for (let i = 0; i < 3; i++) synth.triggerAttackRelease('A5', '0.07s', Tone.now() + i * 0.13); }
-            else if (type === 'drum') { const d = new Tone.MembraneSynth().toDestination(); d.triggerAttackRelease('C2', '8n'); activeSfxNodes.push(d); }
-            else if (type === 'boom') { const b = new Tone.MembraneSynth({ pitchDecay: 0.2, octaves: 4 }).toDestination(); b.triggerAttackRelease('C1', '0.5s'); activeSfxNodes.push(b); }
-            else if (type === 'spring') { const s = new Tone.Synth().toDestination(); s.triggerAttackRelease('C3', '0.35s'); s.frequency.exponentialRampTo('C5', 0.3); activeSfxNodes.push(s); }
-            else if (type === 'applause') { const n = new Tone.Noise('white').toDestination(); const e = new Tone.AmplitudeEnvelope({ attack: 0.05, decay: 0.7, sustain: 0.1, release: 0.4 }).toDestination(); n.disconnect(); n.connect(e); n.start(); e.triggerAttackRelease('0.7s'); activeSfxNodes.push(n, e); }
+            try {
+                await Tone.start();
+                if (type === 'applause') {
+                    const n = new Tone.Noise('white').toDestination();
+                    n.start();
+                    setTimeout(() => n.stop(), 600);
+                    activeSfx.push(n);
+                } else if (type === 'horn') {
+                    const s = new Tone.PolySynth(Tone.Synth).toDestination();
+                    s.triggerAttackRelease(['C4', 'E4', 'G4'], '0.35s');
+                    activeSfx.push(s);
+                } else if (type === 'drum') {
+                    const d = new Tone.MembraneSynth().toDestination();
+                    d.triggerAttackRelease('C2', '8n');
+                    setTimeout(() => d.triggerAttackRelease('G1', '4n'), 220);
+                    activeSfx.push(d);
+                } else if (type === 'fail') {
+                    const s = new Tone.Synth().toDestination();
+                    s.triggerAttackRelease('G3', '0.25s', Tone.now());
+                    s.triggerAttackRelease('F#3', '0.25s', Tone.now() + 0.25);
+                    s.triggerAttackRelease('F3', '0.4s', Tone.now() + 0.5);
+                    activeSfx.push(s);
+                } else if (type === 'boom') {
+                    const d = new Tone.MembraneSynth({ pitchDecay: 0.2, octaves: 4 }).toDestination();
+                    d.triggerAttackRelease('C1', '0.5s');
+                    activeSfx.push(d);
+                } else if (type === 'tada') {
+                    const s = new Tone.PolySynth(Tone.Synth).toDestination();
+                    s.triggerAttackRelease(['C4', 'E4', 'G4', 'C5'], '0.5s');
+                    activeSfx.push(s);
+                }
+            } catch (e) {}
         }
 
-        // --- Mobile Drawer Controls ---
-        const mobileDrawer = document.getElementById('mobileDrawer');
-        const menuOpenBtn = document.getElementById('menuOpenBtn');
-        const menuCloseBtn = document.getElementById('menuCloseBtn');
-
-        function openDrawer() {
-            mobileDrawer.classList.add('open');
-            document.body.style.overflow = 'hidden';
-        }
-        function closeDrawer() {
-            mobileDrawer.classList.remove('open');
-            document.body.style.overflow = '';
-        }
-        menuOpenBtn.addEventListener('click', openDrawer);
-        menuCloseBtn.addEventListener('click', closeDrawer);
-
-        // --- Modal Controls ---
-        function openModal(id) {
-            const modal = document.getElementById(id);
-            modal.classList.add('is-open');
-            if (id === 'inviteModal') {
-                const remoteUrl = `${window.location.origin}${window.location.pathname}?room=${roomCode}&mode=remote`;
-                document.getElementById('modalQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(remoteUrl)}`;
-                document.getElementById('inviteDomainDisplay').textContent = remoteUrl;
-            }
-            if (id === 'apiModal') {
-                document.getElementById('ytApiKeyInput').value = localStorage.getItem('yt_api_key') || '';
-            }
-        }
-        function closeModal(id) {
-            const modal = document.getElementById(id);
-            modal.classList.remove('is-open');
-        }
         function copyInviteLink() {
             const url = `${window.location.origin}${window.location.pathname}?room=${roomCode}&mode=remote`;
-            const t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t);
-            showToast('คัดลอกลิงก์รีโมทแล้ว!');
+            const t = document.createElement('textarea');
+            t.value = url;
+            document.body.appendChild(t);
+            t.select();
+            document.execCommand('copy');
+            document.body.removeChild(t);
+            showToast('คัดลอกลิงก์รีโมทแล้ว');
         }
-
-        // --- Video Play/Pause & Audio Toggle ---
-        const bgVideo = document.getElementById('bgVideo');
-        function toggleVideoPlay() {
-            const icon = document.getElementById('videoStateIcon');
-            const text = document.getElementById('videoStateText');
-            if (bgVideo.paused) {
-                bgVideo.play();
-                icon.setAttribute('data-lucide', 'pause');
-                text.textContent = 'MOTION ON';
-            } else {
-                bgVideo.pause();
-                icon.setAttribute('data-lucide', 'play');
-                text.textContent = 'MOTION OFF';
-            }
-            lucide.createIcons();
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+            else document.exitFullscreen().catch(() => {});
         }
-
-        function toggleAudio() {
-            const icon = document.getElementById('soundIcon');
-            bgVideo.muted = !bgVideo.muted;
-            icon.setAttribute('data-lucide', bgVideo.muted ? 'volume-x' : 'volume-2');
-            lucide.createIcons();
-            showToast(bgVideo.muted ? 'Sound muted' : 'Sound enabled');
-        }
-
-        // --- Contact Form Submit ---
-        function handleContactSubmit(e) {
-            e.preventDefault();
-            closeModal('contactModal');
-            showToast('Thank you! Your message has been sent.');
-            e.target.reset();
-        }
-
         function showToast(msg) {
-            const toast = document.getElementById('toast');
-            toast.textContent = msg;
-            toast.classList.remove('opacity-0', 'pointer-events-none');
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => {
-                toast.classList.add('opacity-0', 'pointer-events-none');
-            }, 2600);
+            const t = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            t.classList.remove('opacity-0', 'pointer-events-none');
+            clearTimeout(window._t);
+            window._t = setTimeout(() => t.classList.add('opacity-0', 'pointer-events-none'), 2200);
         }
 
-        // --- Particle Canvas (65 Floating Illuminated Pink & White Dust Motes) ---
+        // --- 7. Init Particles & App ---
         window.onload = function () {
+            lucide.createIcons();
             initFirebase();
-            if (isRemoteMode) openKaraokePanel('search');
-            const canvas = document.getElementById('particleCanvas');
-            const ctx = canvas.getContext('2d');
-            let width, height;
 
-            function resize() {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
+            const remoteUrl = `${window.location.origin}${window.location.pathname}?room=${roomCode}&mode=remote`;
+            document.getElementById('footerRoomCode').textContent = roomCode;
+            document.getElementById('stageRoomCode').textContent = roomCode;
+            document.getElementById('stageQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(remoteUrl)}`;
+
+            if (isRemoteMode) {
+                document.getElementById('remoteBanner')?.classList.remove('hidden');
+                openKaraokePanel('search');
             }
-            resize();
-            window.addEventListener('resize', resize);
 
-            const particleCount = 65;
-            const particles = Array.from({ length: particleCount }, () => ({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                r: Math.random() * 1.9 + 0.5,
+            // Particle Canvas
+            const canvas = document.getElementById('particleCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let w = canvas.width = window.innerWidth;
+            let h = canvas.height = window.innerHeight;
+            window.addEventListener('resize', () => {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            });
+            const particles = Array.from({ length: 65 }, () => ({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: Math.random() * 1.8 + 0.5,
                 vx: (Math.random() - 0.5) * 0.35,
-                vy: -Math.random() * 0.45 - 0.08,
-                alpha: Math.random() * 0.65 + 0.18,
-                isPink: Math.random() > 0.42
+                vy: -Math.random() * 0.4 - 0.1,
+                alpha: Math.random() * 0.65 + 0.15,
+                isPink: Math.random() > 0.45
             }));
-
-            function animate() {
-                ctx.clearRect(0, 0, width, height);
+            (function draw() {
+                ctx.clearRect(0, 0, w, h);
                 for (const p of particles) {
                     p.x += p.vx;
                     p.y += p.vy;
-
-                    if (p.y < -12) { p.y = height + 12; p.x = Math.random() * width; }
-                    if (p.x < -12) p.x = width + 12;
-                    if (p.x > width + 12) p.x = -12;
-
+                    if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+                    if (p.x < -10) p.x = w + 10;
+                    if (p.x > w + 10) p.x = -10;
                     ctx.beginPath();
                     ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = p.isPink
-                        ? `rgba(255, 16, 83, ${p.alpha})`
-                        : `rgba(255, 255, 255, ${p.alpha})`;
-                    ctx.shadowBlur = p.isPink ? 12 : 7;
+                    ctx.fillStyle = p.isPink ? `rgba(255, 16, 83, ${p.alpha})` : `rgba(255, 255, 255, ${p.alpha})`;
+                    ctx.shadowBlur = p.isPink ? 10 : 6;
                     ctx.shadowColor = p.isPink ? '#ff1053' : '#ffffff';
                     ctx.fill();
                 }
-                requestAnimationFrame(animate);
-            }
-            animate();
+                requestAnimationFrame(draw);
+            })();
         };
     </script>
 </body>
